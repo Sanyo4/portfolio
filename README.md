@@ -34,6 +34,7 @@ With Python 3.10 or later, `python3 tools/build-flights.py` builds `flights/inde
 
 - `assets/css/site.css` defines shared styles. Fraunces, Geist and IBM Plex Mono are self hosted.
 - `assets/css/home.css` and `assets/js/home.js` control the cover, mobile navigation and photo viewer. The illustration is `assets/img/canal.webp`. The cover uses native scrolling and needs no video player.
+- `assets/css/home-motion.css` ties the story line, prints, mirror zoom and headings to their position on screen. Scrolling back reverses them. Browsers without CSS scroll timelines and visitors who prefer reduced motion see the settled layout.
 - `assets/css/case-study.css`, `assets/css/flights.css` and `assets/css/hi.css` style the interior pages. `assets/js/site.js` handles scroll reveals and reading progress there.
 - `assets/img/`: The photographs are WebP exports, cropped and resized only. `tools/make-images.sh` rebuilds them from `Pictures/` in this repo and `~/Pictures/portfolio` (set `PHOTOS=` to point elsewhere). Captions are the month each frame was shot, from the camera's EXIF.
 - `assets/img/og.jpg`: the link preview. Its source is `tools/og.html`; render that at 1200x630 to update it.

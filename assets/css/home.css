@@ -231,13 +231,13 @@
   /* Keep the street level inside the tilted frame and leave room for the steps. */
   transform: rotate(calc(-1 * var(--tilt))) translateY(-3%) scale(1.05);
 }
-.route__list { position: relative; list-style: none; margin: 0; padding: 0; }
+.route__list { --rail: 23px; position: relative; list-style: none; margin: 0; padding: 0; }
 .route__list::before {
   position: absolute;
   content: "";
   top: 8px;
   bottom: 0;
-  left: 23px;
+  left: var(--rail);
   border-left: 1px solid #b5bdb1;
 }
 .beat {
@@ -321,10 +321,11 @@
 /* The photo viewer uses the larger files from the existing srcsets. */
 .photos { background: #153936; color: var(--paper); }
 .photos :is(.label,.section__lead, .print figcaption) { color: var(--paper); }
-.album__intro { display: flex; align-items: center; justify-content: space-between; margin-bottom: 48px; gap: 32px; }
-.album__intro .section__head, .album__intro p { margin: 0; }
+.album__intro { display: flex; align-items: center; justify-content: space-between; margin-bottom: 48px; gap: 4%; }
+.home .album__intro .section__head, .album__intro p { margin: 0; }
+.home .album__intro h2 { font-size: min(4.5rem, 9.7vw); }
 .album__intro .section__lead { margin-top: 16px; }
-.album__intro .print { width: 180px; flex: none; }
+.album__intro .print { width: 25%; flex: none; }
 .album { columns: 3; column-gap: 24px; }
 .album .print { break-inside: avoid; margin-bottom: 24px; }
 .home .expand { border-bottom: 1px solid; font-weight: 500; margin-top: 16px; }
@@ -352,14 +353,13 @@ html:has(.viewer[open]) { overflow: hidden; }
   .home .section__head { margin-bottom: 32px; }
   .home h2 { font-size: 3.75rem; }
   .beat { grid-template-columns: 40px 1fr; gap: 16px; padding-bottom: 48px; }
-  .route__list::before { left: 19px; }
+  .route__list { --rail: 19px; }
   .beat__media { grid-column: 2; max-width: 440px; justify-content: start; }
   .beat__card p { font-size: 1rem; }
   .strip { margin-left: 56px; }
   .strip img { height: 176px; }
   .album { columns: 2; gap: 12px; }
   .album .print { margin-bottom: 12px; }
-  .album__intro .print { width: 132px; }
   .home .entries li .entry { grid-template-columns: 1fr; gap: 8px; }
   .ticket { grid-template-columns: 1fr auto; gap: 8px; }
   .ticket .label { grid-column: 1/-1; }
@@ -375,8 +375,9 @@ html:has(.viewer[open]) { overflow: hidden; }
   .story__opening figcaption { font-size: 7vw; }
 
   .home .print figcaption { padding-inline: 0; }
-  .album__intro { display: block; margin-bottom: 32px; }
-  .album__intro .print { display: none; }
+  .album__intro { margin-bottom: 32px; }
+  .album__intro figcaption { display: none; }
+  .album__intro .section__lead { font-size: 1rem; }
   .farewell { gap: 16px; }
   .farewell img { width: 64px; }
 }
