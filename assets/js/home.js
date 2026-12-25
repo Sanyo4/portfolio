@@ -20,68 +20,71 @@ matchMedia("(max-width: 900px)").addEventListener("change", () => {
   if (mast.classList.contains("open")) menu(false);
 });
 
-// Use the print's grid cell as the opening crop. Widen that crop as the
-// reader scrolls, then dissolve into the real street photograph at dusk.
+// Move from the photographer to the tram, then dissolve into the real street.
+// Both crops use the same progress so scrolling upwards retraces the shot.
 const cover = document.querySelector("#top");
 const stage = cover.querySelector(".hero");
-const printArea = cover.querySelector(".scene");
-const frame = cover.querySelector(".frame");
-const canal = frame.querySelector("img");
-const dusk = frame.querySelector(".dusk");
-const caption = frame.querySelector(".caption");
-const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+const canal = stage.querySelector(".frame img");
+const dusk = stage.querySelector(".dusk");
+const caption = stage.querySelector(".caption");
 const ease = n => {
   const t = Math.max(0, Math.min(1, n));
   return t * t * (3 - 2 * t);
 };
 let pending = false;
-let crop;
+let shot;
 function draw() {
   pending = false;
-  if (!crop) return;
-  const progress = Math.max(0, window.scrollY / crop.distance);
-  const margin = 1 - ease(progress / .64);
-  const photo = ease((progress - .55) / .33);
-  const inset = crop.edges.map(edge => edge * margin + "px").join(" ");
-  frame.style.clipPath = "inset(" + inset + ")";
-  const scale = 1 + (crop.scale - 1) * margin;
-  canal.style.transform = 'translate(' + crop.x * margin + 'px,' + crop.y * margin + 'px) scale(' + scale + ')';
+  if (!shot) return;
+  const progress = Math.min(1, Math.max(0, window.scrollY / shot.distance));
+  const move = ease(progress / .8);
+  const photo = ease((progress - .69) / .24);
+  const {x, y, zoom, endX, endY} = shot;
+  const panX = x + (endX - x) * move;
+  const panY = y + (endY - y) * move;
+  canal.style.transform = `translate(${panX}px, ${panY}px) scale(${1 + zoom * move})`;
+  canal.style.setProperty("--feather", 22 * (1 - ease((progress - .4) / .3)) + "%");
   dusk.style.opacity = photo;
-  caption.style.opacity = ease((progress - .75) / .2);
-  stage.style.setProperty("--copy", 1 - ease(progress / .18));
-  // Never let the moving image hide a keyboard target.
-  stage.classList.toggle("covered", progress > .08);
+  dusk.style.transform = `scale(${1 + .09 * (1 - ease((progress - .69) / .31))})`;
+  caption.style.opacity = ease((progress - .84) / .15);
+  stage.style.setProperty("--copy", 1 - ease(progress / .24));
+  stage.style.setProperty("--veil", 1 - ease((progress - .07) / .4));
+  stage.style.setProperty("--lift", -24 * ease(progress / .24) + "px");
+  stage.classList.toggle("covered", progress >= .24);
 }
 function layout() {
   const width = stage.offsetWidth, height = stage.offsetHeight;
   const distance = cover.offsetHeight - height;
   if (distance < 1) {
-    crop = null;
+    shot = null;
     stage.style.removeProperty("--copy");
-    [frame, canal, dusk, caption].forEach(el => el.removeAttribute("style"));
+    stage.style.removeProperty("--veil");
+    stage.style.removeProperty("--lift");
+    [canal, dusk, caption].forEach(el => el.removeAttribute("style"));
     stage.classList.remove("covered");
     return;
   }
-  const left = printArea.offsetLeft, top = printArea.offsetTop;
-  const w = printArea.offsetWidth, h = printArea.offsetHeight;
-  const scale = Math.max(w / 1.5, h) / Math.max(width / 1.5, height);
+  const narrow = width <= 900;
   const fullWidth = Math.max(width, height * 1.5);
-  const imageWidth = fullWidth * scale;
-  // Keep the whole landscape available even on a tall phone.
-  canal.style.width = fullWidth + "px";
-  canal.style.height = fullWidth / 1.5 + "px";
-  canal.style.left = (width - fullWidth) / 2 + "px";
-  canal.style.top = (height - fullWidth / 1.5) / 2 + "px";
-  crop = {
-    distance, scale,
-    edges: [top, width - left - w, height - top - h, left],
-    x: left + w / 2 - width / 2 - (imageWidth - w) * .31,
-    y: top + h / 2 - height / 2
+  const startWidth = narrow ? Math.max(width, height) : fullWidth;
+  const startHeight = startWidth / 1.5;
+  // Anchor the first crop on the photographer and keep the tram in the final crop.
+  canal.style.width = startWidth + "px";
+  canal.style.height = startHeight + "px";
+  canal.style.left = (width - startWidth) / 2 + "px";
+  canal.style.top = (height - startHeight) / 2 + "px";
+  shot = {
+    distance,
+    x: narrow ? (width - startWidth) * .28 : width * .09 - (fullWidth - width) * .34,
+    y: (height - startHeight) / 2,
+    endX: width * (narrow ? .06 : .035),
+    endY: -height * (narrow ? .04 : .1),
+    zoom: fullWidth / startWidth * (narrow ? 1.1 : 1.38) - 1
   };
   draw();
 }
 window.addEventListener("scroll", () => {
-  if (!pending && crop && window.scrollY <= cover.offsetHeight) {
+  if (!pending && shot && window.scrollY <= cover.offsetHeight) {
     pending = true;
     requestAnimationFrame(draw);
   }
@@ -91,8 +94,9 @@ stage.addEventListener("focusin", e => {
     window.scrollTo({top: 0, behavior: "instant"});
   }
 });
-motion.addEventListener("change", layout);
-new ResizeObserver(layout).observe(printArea);
+const resize = new ResizeObserver(layout);
+resize.observe(stage);
+resize.observe(cover);
 layout();
 
 // Keep the original pictures and captions available even without scripting.

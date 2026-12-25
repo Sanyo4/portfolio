@@ -1,6 +1,6 @@
 # sanay.space
 
-A personal site about photography, travel and building Vedas. A solarpunk canal illustration gives way to a photograph from April 2025 as the reader scrolls. Reduced motion, short screens and browsers without JavaScript get a static cover.
+A personal site about photography, travel and building Vedas. Scrolling moves the view from the photographer to the canal tram, then into a photograph from April 2025. Reduced motion, short screens and browsers without JavaScript get a static cover.
 
 Static HTML, CSS and vanilla JavaScript. No framework, build step or tracking. Pushing to `main` updates GitHub Pages and Vercel (sanay.space).
 
@@ -17,7 +17,7 @@ or `python3 -m http.server 5173`. To view it on a phone on the same wifi, use th
 - `index.html`: illustrated cover, six stops ending at Vedas, work, photography with a keyboard accessible viewer, selected writing and contact links.
 - `map/index.html`: the full map. Every role, win, course and build, linked from the story and work sections. Generated from `tools/map_data.py`.
 - `flights/index.html`: the flight log, linked from "43 flights in 45 weeks" in the hero. A seatback in-flight map driven by a reel of boarding stubs, one per flight. Generated, see below.
-- `hi/index.html`: the meetup card at `sanay.space/hi`. The lockscreen QR code points here, so keep the path. One screen on a phone, no scrolling.
+- `hi/index.html`: the meetup card at `sanay.space/hi`. Keep this path for QR codes. “My links” on the homepage opens the same card. “Get in touch” opens Tally directly. One screen on a phone, no scrolling.
 - `case-studies/`: one page per piece plus the hub. Generated, see below. Keep every file name: CVs and LinkedIn link to them.
 
 ## Case studies

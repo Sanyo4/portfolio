@@ -49,13 +49,64 @@
 .intro p a:hover { text-decoration-color: currentColor; }
 .explore span { display: grid; place-items: center; border: 1px solid; font: 400 1.5rem/1 var(--sans); width: 44px; height: 44px; border-radius: 50%; }
 .explore:hover span { transform: translateY(4px); background: #e1e9da; }
-.scene { min-height: 0; }
-.frame { position: relative; height: 100%; overflow: hidden; }
-.scene img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 81% center; }
+/* Let the print run behind the introduction, keeping detail away from the type. */
+.hero .scene {
+  --wash: linear-gradient(90deg, #f7f6edf7 4%, #f7f6ede8 24%, #f7f6edcc 35%, #f7f6ed70 46%, transparent 62%),
+          linear-gradient(#f7f6edf5, #f7f6edcf 8%, transparent 23%);
+  --soften: linear-gradient(90deg, #000 32%, transparent 58%),
+            linear-gradient(#000 4%, transparent 20%);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.frame { position: absolute; inset: 0; overflow: hidden; }
+.scene img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.frame img:first-child {
+  object-position: 78% 50%;
+  transform: translateX(9%);
+  mask-image: linear-gradient(90deg, transparent, black var(--feather, 18%));
+}
+.frame::before, .frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: var(--veil, 1);
+}
+.frame::before {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  mask-image: var(--soften);
+}
+.frame::after { background: var(--wash); }
 .scene .dusk, .caption { opacity: 0; }
 .caption { position: absolute; left: var(--edge); bottom: 8%; color: white; text-shadow: 0 2px 14px #14190e; font: 400 clamp(2rem,5vw,5rem)/1.07 var(--serif); letter-spacing: -.04em; }
+.intro-actions { display: flex; align-items: center; gap: 32px; }
+.intro-actions .hello { gap: 8px; }
 @media (max-width: 900px) {
   .hero { --head: 80px; grid-template-columns: 1fr; grid-template-rows: var(--head) auto 1fr; padding-bottom: var(--edge); height: max(680px, 100svh, 106vw); }
+  .hero .scene {
+    overflow: hidden;
+    --wash: linear-gradient(#f7f6edf5 5%, #f7f6eddd 23%, #f7f6edc9 max(320px, 35%), transparent max(424px, 55%));
+    --soften: linear-gradient(#000 30%, transparent max(412px, 50%));
+  }
+  .scene::before {
+    content: "";
+    position: absolute;
+    inset: -32px;
+    background: url("../img/canal.webp") 75% center / cover;
+    filter: blur(20px);
+  }
+  .frame img:first-child {
+    object-position: 78% center;
+    height: 66.67%;
+    bottom: 0;
+    transform: none;
+    mask-image: linear-gradient(transparent, black var(--feather, 22%));
+  }
+  .intro-actions { gap: 24px; }
+  .intro-actions .hello { font-size: .875rem; }
   .mast { gap: 16px; }
   .brand { font-size: 1.25rem; margin-right: auto; }
   .brand img { width: 24px; }
@@ -86,7 +137,8 @@
     background: var(--paper);
     transform: none;
     flex-direction: column;
-    justify-content: center;
+    justify-content: safe center;
+    overflow-y: auto;
     font: 400 2.25rem/1 var(--serif);
   }
   #links a { padding: 8px; font-weight: 400; animation: enter .5s var(--ease) both; }
@@ -102,16 +154,16 @@
   html:has(.mast.open) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: no-preference) and (min-height: 680px) {
-  .js #top { height: calc(max(100svh, 106vw) + 64svh); }
+  .js #top { height: calc(max(100svh, 106vw) + 100svh); }
   .js .hero { position: sticky; top: 0; }
-  .js .frame { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-  .js .frame img { object-position: center; max-width: none; }
-  .js .covered .frame { pointer-events: auto; }
+  .js .frame img:first-child { max-width: none; }
+  .js .covered :is(.intro,.mast) { pointer-events: none; }
+  .js .hero .intro { transform: translateY(var(--lift, 0)); }
   .js .hero :is(.intro,.mast) { opacity: var(--copy, 1); }
   .js .mast.open { z-index: 3; opacity: 1; }
 }
 @media (prefers-reduced-motion: no-preference) and (min-height: 680px) and (min-width: 901px) {
-  .js #top { height: 164svh; }
+  .js #top { height: 200svh; }
 }
 @media (max-width: 380px) {
   .mast { gap: 4px; }
@@ -119,6 +171,9 @@
 }
 .intro p a { white-space: nowrap; }
 .intro p { text-wrap: balance; }
+@media (max-width: 900px) {
+  .no-js .scene { --wash: linear-gradient(#f7f6edf5 5%, #f7f6eddd 31%, #f7f6edc9 380px, transparent 520px); }
+}
 .js .album figcaption { display: none; }
 .home .entry.rise { opacity: 1; translate: none; }
 /* Chapters */
