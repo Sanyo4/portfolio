@@ -211,16 +211,12 @@
   overflow: clip;
   overflow-clip-margin: 8px;
 }
-.story__opening p {
-  margin: 0;
-  font: 380 clamp(1.75rem, 3.15vw, 2.625rem)/1.23 var(--serif);
-  letter-spacing: -.025em;
+.story__opening figcaption {
+  font: 380 clamp(1.5rem, 4.2vw, 3.75rem)/1.1 var(--serif);
+  letter-spacing: -.04em;
+  text-align: center;
 }
-.story__opening a {
-  font-style: italic;
-  text-decoration: underline 1px #69877b;
-  text-underline-offset: .13em;
-}
+.story__opening em { display: block; }
 .story__portrait {
   --tilt: 18deg;
   justify-self: center;
@@ -267,6 +263,15 @@
 .beat__media { display: flex; gap: 12px; align-items: center; justify-content: center; align-self: center; }
 .home .print { padding: 0; background: none; box-shadow: none; }
 .home .print figcaption { font: 400 .75rem/1rem var(--mono); padding: 8px 4px 4px; }
+.story .print:not(.print--logo) img { border-radius: var(--curve, 20px); }
+.story :is(.play, .rowing) { --curve: 28%; }
+@supports (corner-shape: squircle) {
+  .story .print:not(.print--logo) img {
+    border-radius: var(--curve, 40px);
+    corner-shape: squircle;
+  }
+  .story :is(.play, .rowing) { --curve: 50%; }
+}
 .beat__media .print { min-width: 0; flex: 1; }
 .beat__media .print:not(.print--wide) img { aspect-ratio: 1; object-fit: cover; }
 .beat__media .rowing img { object-position: right; }
@@ -367,7 +372,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   .home h3 { font-size: 1.25rem; }
   .home .label { font-size: .75rem; }
   .story__opening { grid-template-columns: 1fr 42%; margin: 28px 0 48px; gap: 16px; }
-  .story__opening p { font-size: clamp(1.125rem, 5.1vw, 1.75rem); }
+  .story__opening figcaption { font-size: 7vw; }
 
   .home .print figcaption { padding-inline: 0; }
   .album__intro { display: block; margin-bottom: 32px; }
