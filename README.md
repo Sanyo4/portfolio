@@ -1,6 +1,6 @@
 # sanay.space
 
-A personal site about photography, travel and building Vedas. Scrolling moves the view from the photographer to the canal tram, then into a photograph from April 2025. Reduced motion, short screens and browsers without JavaScript get a static cover.
+A personal site about photography, travel and building Vedas. Scrolling moves the view from the photographer to the canal tram, then the illustration fades into My story. Reduced motion, short screens and browsers without JavaScript get a static cover.
 
 Static HTML, CSS and vanilla JavaScript. No framework, build step or tracking. Pushing to `main` updates GitHub Pages and Vercel (sanay.space).
 
@@ -33,7 +33,7 @@ With Python 3.10 or later, `python3 tools/build-flights.py` builds `flights/inde
 ## Assets
 
 - `assets/css/site.css` defines shared styles. Fraunces, Geist and IBM Plex Mono are self hosted.
-- `assets/css/home.css` and `assets/js/home.js` control the cover, mobile navigation and photo viewer. The illustration is `assets/img/canal.webp`. The photograph is `assets/img/st-1948-800.webp`. The cover uses native scrolling and needs no video player.
+- `assets/css/home.css` and `assets/js/home.js` control the cover, mobile navigation and photo viewer. The illustration is `assets/img/canal.webp`. The cover uses native scrolling and needs no video player.
 - `assets/css/case-study.css`, `assets/css/flights.css` and `assets/css/hi.css` style the interior pages. `assets/js/site.js` handles scroll reveals and reading progress there.
 - `assets/img/`: The photographs are WebP exports, cropped and resized only. `tools/make-images.sh` rebuilds them from `Pictures/` in this repo and `~/Pictures/portfolio` (set `PHOTOS=` to point elsewhere). Captions are the month each frame was shot, from the camera's EXIF.
 - `assets/img/og.jpg`: the link preview. Its source is `tools/og.html`; render that at 1200x630 to update it.

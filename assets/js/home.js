@@ -20,13 +20,10 @@ matchMedia("(max-width: 900px)").addEventListener("change", () => {
   if (mast.classList.contains("open")) menu(false);
 });
 
-// Move from the photographer to the tram, then dissolve into the real street.
-// Both crops use the same progress so scrolling upwards retraces the shot.
+// Pan from the photographer to the tram as the story scrolls into view.
 const cover = document.querySelector("#top");
 const stage = cover.querySelector(".hero");
 const canal = stage.querySelector(".frame img");
-const dusk = stage.querySelector(".dusk");
-const caption = stage.querySelector(".caption");
 const ease = n => {
   const t = Math.max(0, Math.min(1, n));
   return t * t * (3 - 2 * t);
@@ -38,15 +35,11 @@ function draw() {
   if (!shot) return;
   const progress = Math.min(1, Math.max(0, window.scrollY / shot.distance));
   const move = ease(progress / .8);
-  const photo = ease((progress - .69) / .24);
   const {x, y, zoom, endX, endY} = shot;
   const panX = x + (endX - x) * move;
   const panY = y + (endY - y) * move;
   canal.style.transform = `translate(${panX}px, ${panY}px) scale(${1 + zoom * move})`;
   canal.style.setProperty("--feather", 22 * (1 - ease((progress - .4) / .3)) + "%");
-  dusk.style.opacity = photo;
-  dusk.style.transform = `scale(${1 + .09 * (1 - ease((progress - .69) / .31))})`;
-  caption.style.opacity = ease((progress - .84) / .15);
   stage.style.setProperty("--copy", 1 - ease(progress / .24));
   stage.style.setProperty("--veil", 1 - ease((progress - .07) / .4));
   stage.style.setProperty("--lift", -24 * ease(progress / .24) + "px");
@@ -60,7 +53,7 @@ function layout() {
     stage.style.removeProperty("--copy");
     stage.style.removeProperty("--veil");
     stage.style.removeProperty("--lift");
-    [canal, dusk, caption].forEach(el => el.removeAttribute("style"));
+    canal.removeAttribute("style");
     stage.classList.remove("covered");
     return;
   }
