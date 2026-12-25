@@ -27,7 +27,8 @@ exp tower      "$SRC/street/DSCF0464~2.jpg"      -  240 360 640
 exp portrait   "$SRC/me/DSC06863~2.jpg"          -  240 480
 exp mirror     "$SRC/me/DSCF2284.jpg"            -  420 760
 
-# The year abroad strip
+# Story opening and the year abroad strip
+exp travel     "$SRC/me/ddd233cd-195b-45b2-aee7-303911c04f9e-1_all_19576.jpg" - 360 540 810
 exp sanoai     "$SRC/me/PXL_20250118_061221115.MP~2.jpg" 2030x3045+0+280 260 360 640
 exp steps      "$SRC/me/DSCF3993.jpg"            -  260 360 640
 exp books      "$SRC/me/DSCF4906.jpg"            -  260 360 640

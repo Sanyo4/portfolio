@@ -200,7 +200,26 @@
 .home h3 { font: 450 1.875rem/1.2 var(--serif); letter-spacing: -.02em; }
 .home main a:hover, .foot nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .story .wrap { position: relative; }
-.map-link { position: absolute; top: 24px; right: var(--gutter); font-weight: 600; }
+.story__head { display: flex; align-items: center; justify-content: space-between; }
+.map-link { font-weight: 600; padding-block: 12px; }
+.story__opening {
+  display: grid;
+  grid-template-columns: 1fr 37.5%;
+  align-items: center;
+  gap: 40px;
+  margin: 40px 0 64px;
+}
+.story__opening p {
+  margin: 0;
+  font: 380 clamp(1.75rem, 3.15vw, 2.625rem)/1.23 var(--serif);
+  letter-spacing: -.025em;
+}
+.story__opening a {
+  font-style: italic;
+  text-decoration: underline 1px #69877b;
+  text-underline-offset: .13em;
+}
+.story__opening img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: bottom; }
 .route__list { position: relative; list-style: none; margin: 0; padding: 0; }
 .route__list::before {
   position: absolute;
@@ -234,10 +253,9 @@
 .home .print { padding: 0; background: none; box-shadow: none; }
 .home .print figcaption { font: 400 .75rem/1rem var(--mono); padding: 8px 4px 4px; }
 .beat__media .print { min-width: 0; flex: 1; }
-.beat__media .print img { aspect-ratio: 1; object-fit: cover; }
+.beat__media .print:not(.print--wide) img { aspect-ratio: 1; object-fit: cover; }
 .beat__media .rowing img { object-position: right; }
 .beat__media .play img { object-position: center top; }
-.beat__media .print--wide img { aspect-ratio: auto; }
 .beat__media .print--logo { max-width: 168px; text-align: center; }
 .strip { min-width: 0; margin: 0 0 48px 88px; }
 .strip__head { display: flex; justify-content: space-between; align-items: baseline; }
@@ -333,7 +351,8 @@ html:has(.viewer[open]) { overflow: hidden; }
   .home h2 { font-size: 3rem; }
   .home h3 { font-size: 1.25rem; }
   .home .label { font-size: .75rem; }
-  .map-link { position: static; display: inline-block; margin-bottom: 32px; }
+  .story__opening { grid-template-columns: 1fr; margin: 28px 0 48px; gap: 24px; }
+  .story__opening img { grid-row: 1; }
 
   .home .print figcaption { padding-inline: 0; }
   .album__intro { display: block; margin-bottom: 32px; }
