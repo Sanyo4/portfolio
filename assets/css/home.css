@@ -208,6 +208,8 @@
   align-items: center;
   gap: 40px;
   margin: 40px 0 64px;
+  overflow: clip;
+  overflow-clip-margin: 8px;
 }
 .story__opening p {
   margin: 0;
@@ -219,7 +221,20 @@
   text-decoration: underline 1px #69877b;
   text-underline-offset: .13em;
 }
-.story__opening img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: bottom; }
+.story__portrait {
+  --tilt: 18deg;
+  justify-self: center;
+  width: min(94%, 310px);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 50%;
+  transform: rotate(var(--tilt));
+}
+.story__portrait img {
+  width: 100%;
+  /* Keep the street level inside the tilted frame and leave room for the steps. */
+  transform: rotate(calc(-1 * var(--tilt))) translateY(-3%) scale(1.05);
+}
 .route__list { position: relative; list-style: none; margin: 0; padding: 0; }
 .route__list::before {
   position: absolute;
@@ -351,8 +366,8 @@ html:has(.viewer[open]) { overflow: hidden; }
   .home h2 { font-size: 3rem; }
   .home h3 { font-size: 1.25rem; }
   .home .label { font-size: .75rem; }
-  .story__opening { grid-template-columns: 1fr; margin: 28px 0 48px; gap: 24px; }
-  .story__opening img { grid-row: 1; }
+  .story__opening { grid-template-columns: 1fr 42%; margin: 28px 0 48px; gap: 16px; }
+  .story__opening p { font-size: clamp(1.125rem, 5.1vw, 1.75rem); }
 
   .home .print figcaption { padding-inline: 0; }
   .album__intro { display: block; margin-bottom: 32px; }
