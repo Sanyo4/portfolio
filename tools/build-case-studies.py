@@ -192,8 +192,9 @@ def topbar(prefix, active):
 
 def pass_link(cls, href, label, dest, icon="go", external=True):
     ext = ' target="_blank" rel="noopener"' if external else ""
+    label_html = f'<span class="pass__label">{label}</span>' if label else ""
     return (f'<a class="pass {cls}" href="{href}"{ext}><span class="pass__paper"><span class="pass__body">'
-            f'<span class="pass__label">{label}</span><span class="pass__dest">{dest}</span></span>'
+            f'{label_html}<span class="pass__dest">{dest}</span></span>'
             f'<span class="pass__stub" aria-hidden="true"><span class="pass__bar"></span><svg><use href="#{icon}" /></svg></span></span></a>')
 
 
@@ -210,7 +211,8 @@ def footer(prefix):
           <li>{pass_link("pass--li", "https://www.linkedin.com/in/sanay-shah/", "LinkedIn", "sanay-shah")}</li>
           <li>{pass_link("pass--ig", "https://www.instagram.com/_s4nay/", "Instagram", "@_s4nay")}</li>
           <li>{pass_link("pass--ph", "https://www.instagram.com/sanay.photography/", "Photography", "@sanay<wbr>.photography")}</li>
-          <li>{pass_link("pass--mail", "mailto:sanays.mail@gmail.com", "Email", "sanays.mail<wbr>@gmail.com", "mail", False)}</li>
+          <li>{pass_link("pass--beli", "https://beliapp.co/app/Sanyo14", "", "Beli")}</li>
+          <li class="passes__wide">{pass_link("pass--mail", "https://tally.so/r/GeeyVk", "Contact", "Get in touch", "mail")}</li>
         </ul>
       </div>
       <div class="foot__small">
@@ -454,7 +456,11 @@ def update_index(posts):
         return
     before, rest = text.split(start, 1)
     _, after = rest.split(end, 1)
-    block = start + "\n" + groups(posts, "case-studies/", False) + "\n        " + end
+    # Keep the full archive on the hub and a short selection on the cover.
+    featured = {"why-we-stopped-at-80", "a-practice-team-in-software", "beau"}
+    rows = "\n".join(entry(p, f"case-studies/{p['slug']}.html", False)
+                     for p in posts if p["slug"] in featured)
+    block = f'{start}\n        <ul class="entries">\n{rows}\n        </ul>\n        {end}'
     INDEX.write_text(before + block + after, encoding="utf-8")
 
 

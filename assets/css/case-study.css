@@ -177,3 +177,52 @@
 .cs-head--hub { padding-bottom: clamp(56px, 8vw, 90px); }
 .hub { padding-top: clamp(40px, 6vw, 72px); }
 .hub .entry { min-height: 190px; }
+
+/* Carry the cover's typography and colours into the archive and flight log. */
+.cs-page {
+  --ink: #123a31;
+  --paper: #f7f6ed;
+  --card: #fffef8;
+  --sky: #e4ebdf;
+  --sage-5: #153936;
+  font-family: var(--sans);
+}
+.cs-page :is(.cs-top, .cs-head) { background: var(--sky); }
+.cs-page :is(h1,h2,h3,.entry__title,.stamp,.pass__dest) { font-family: var(--serif); }
+.cs-page .cs-title { font-weight: 400; letter-spacing: -.045em; line-height: 1.05; }
+.cs-page .wordmark {
+  padding: 0;
+  box-shadow: none;
+  transform: none;
+  background: none;
+  font: 550 1.5rem/1 var(--serif);
+  letter-spacing: -.055em;
+}
+.cs-page .wordmark::before {
+  background: url("../img/favicon.svg") center/contain no-repeat;
+  box-shadow: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 0;
+}
+.cs-page .wordmark b { color: inherit; }
+.cs-page .topnav a { font: 500 1rem/1.5 var(--sans); text-transform: none; letter-spacing: 0; }
+.cs-page .topnav a[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
+.cs-page .section.torn::before, .cs-page .section.torn::after, .cs-page .sheet.tape::before { display: none; }
+.cs-page .sheet { box-shadow: none; }
+.cs-page .logbook, .cs-page .writing { background-image: none; }
+.cs-page .entries li .entry {
+  border: 1px solid #b5bdb1;
+  border-radius: 0;
+  outline-offset: 2px;
+  transform: none;
+}
+.cs-page .entry:not(:focus-visible) { outline: none; }
+.cs-page .entry__kind { color: var(--ink-2); }
+.cs-page .entry:hover { background: var(--sky); box-shadow: none; }
+@media (max-width: 540px) {
+  .cs-page .wordmark { font-size: 1.125rem; gap: 4px; }
+  .cs-page .wordmark::before { width: 20px; height: 20px; }
+  .cs-page .topnav a { font-size: .875rem; padding-inline: 4px; }
+  .cs-page .topbar { gap: 4px; }
+}

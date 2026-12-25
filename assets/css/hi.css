@@ -6,15 +6,12 @@
   display: grid;
   place-items: center;
   padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, #cfdede 0%, var(--sky) 55%, #e3eae7 100%);
-  overflow: hidden;
+  background: #153936 url("../img/canal.webp") 70% center / cover;
+  --card: #f7f6ed;
+  --ink: #123a31;
+  overflow-x: clip;
 }
 
-.hi__scene { position: fixed; inset: 0; pointer-events: none; }
-.hi__cloud { position: absolute; width: 120px; filter: drop-shadow(0 5px 5px rgba(40, 60, 64, .16)); }
-.hi__cloud--1 { top: 3%; left: -30px; }
-.hi__cloud--2 { top: 12%; right: -24px; width: 96px; }
-.hi__hills { position: absolute; left: 0; bottom: 0; width: 100%; height: 22vh; filter: drop-shadow(0 -3px 5px rgba(30, 50, 56, .18)); }
 
 .card {
   position: relative;
@@ -22,7 +19,7 @@
   width: min(430px, 100%);
   padding: 16px 16px 12px;
   background: var(--card);
-  border-radius: 16px;
+  border-radius: 4px;
   box-shadow: var(--shadow-3);
 }
 
@@ -119,4 +116,16 @@
 @media (max-width: 379px) {
   .card__stamp { right: auto; left: 56px; top: 50px; font-size: .5rem; padding: 5px 6px 4px; --rot: -10deg; }
   .card__stamp strong { font-size: .85rem; }
+}
+
+@media (max-height: 730px) {
+  .hi { padding-block: 6px; }
+  .card { padding: 12px; }
+  .card__top { margin-bottom: 8px; padding-bottom: 6px; }
+  .card__photo { width: 64px; height: 64px; }
+  .card__hook { font-size: .95rem; margin-block: 8px; }
+  .card__links { gap: 4px; }
+  .card__links .pass { min-height: 44px; }
+  .card__links .pass__body { padding-block: 4px; }
+  .card__links .pass__dest { font-size: 1rem; }
 }
