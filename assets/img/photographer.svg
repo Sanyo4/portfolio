@@ -53,15 +53,7 @@
     <path fill="#925638" d="M375 1055 434 933 475 857 556 824 587 831 512 850 469 886 450 949 409 1028 408 1054 457 1102Z"/>
     <path fill="#f4ae50" d="M369 1061 456 882 496 838 563 821 555 833 498 847 472 874 450 942 427 977 396 1043 384 1067Z"/>
     <path fill="#201a1b" d="M549 824 599 802 726 806 759 828 705 842 632 839ZM819 911 831 958 843 1046 880 1036 833 1077 805 1000Z"/>
-    <!-- One leather loop, with a separate run to each camera lug. -->
-    <path id="loop" fill="none" d="M532 1349 Q501 1048 493 854 Q507 836 533 837 Q602 1020 653 1332"/>
-    <use href="#loop" stroke="#1d1516" stroke-width="23"/>
-    <use href="#loop" stroke="#9b562e" stroke-width="14"/>
-    <path fill="none" stroke="#efaa57" stroke-width="5" d="M527 1335 Q496 1048 489 854 Q507 836 529 837 Q597 1020 648 1322"/>
-    <path fill="none" stroke="#372422" stroke-width="21" d="M526 1287 532 1347M642 1270 653 1332"/>
-    <path fill="none" stroke="#be793c" stroke-width="11" d="M526 1287 532 1348M642 1270 653 1332"/>
-    <path fill="none" stroke="#e8c58f" stroke-width="9" d="M518 1292 536 1290M634 1277 652 1274"/>
-    <!-- The cream bag sling sits over the inside strap. -->
+    <!-- Canvas bag sling on the left shoulder. -->
     <path fill="#291b1a" d="M526 823 586 817 904 1355 806 1349Z"/>
     <path fill="#c09e76" d="M537 824 575 813 859 1284 825 1306Z"/>
     <path fill="#ffe6b2" d="M535 827 571 817 770 1168 706 1074 642 983 580 888Z"/>
@@ -69,7 +61,15 @@
     <path fill="#a98663" d="M773 1218 811 1233 873 1213 916 1324 921 1397 834 1428 786 1365Z"/>
     <path fill="#ebcb97" d="M775 1220 831 1264 838 1311 889 1386 851 1401 820 1381 791 1358Z"/>
     <path fill="#ffe7b4" d="M780 1233 821 1271 797 1263 833 1341 796 1305Z"/>
-    <g transform="translate(530 1333) rotate(-8)">
+    <!-- A neck strap turns over both shoulders, in front of the bag sling. -->
+    <path id="neck-strap" fill="none" d="M598 799 Q579 819 578 864 L581 1286 582 1345 M715 798 Q747 813 745 863 L713 1276 707 1335"/>
+    <use href="#neck-strap" stroke="#1c1414" stroke-width="24"/>
+    <use href="#neck-strap" stroke="#a55c2e" stroke-width="15"/>
+    <path fill="none" stroke="#efaf61" stroke-width="5" d="M594 798 Q575 823 574 864 L577 1286 M711 798 Q743 813 741 863 L709 1276"/>
+    <path fill="none" stroke="#673721" stroke-width="17" d="M581 1252 582 1345M715 1242 707 1335"/>
+    <path fill="none" stroke="#cd8747" stroke-width="9" d="M579 1252 580 1345M713 1242 705 1335"/>
+    <path fill="none" stroke="#e8c58f" stroke-width="9" d="M570 1257H592M704 1245 726 1247"/>
+    <g transform="translate(587 1329) rotate(-4)">
       <path fill="none" stroke="#c9b693" stroke-width="6" d="M0 7H-7V23H2M122 7H129V23H120"/>
       <rect width="122" height="83" rx="8" fill="#161b1a"/>
       <path fill="#ece0c4" d="M0 9H16V0H42V9H80V3H108V10H122V27H0Z"/>

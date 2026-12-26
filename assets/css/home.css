@@ -14,7 +14,7 @@ html { scroll-padding: 0; scroll-behavior: auto; background: #061411; }
 button { color: inherit; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
 a { text-decoration: none; }
 a:hover, button:hover { text-decoration: underline; text-underline-offset: .3em; }
-.mast, .mast nav, .mast a, .menu, .enter, .actions, .dock, .dock a, .reader-bar { display: flex; align-items: center; }
+.mast, .mast nav, .mast a, .menu, .enter, .actions, .reader-bar { display: flex; align-items: center; }
 .mast {
   position: fixed; inset: 0 0 auto; z-index: 5;
   padding: max(20px, env(safe-area-inset-top)) 4vw 52px;
@@ -94,17 +94,6 @@ h1 em { display: block; color: #f1ffbe; }
 }
 .places a:hover, .places a:focus-visible { color: var(--spark); text-decoration: none; }
 .places a:hover::after { transform: rotate(135deg) scale(1.55); }
-.dock {
-  position: fixed; right: 4vw; bottom: var(--safe); z-index: 4;
-  background: #092a25f5; border-radius: 32px; box-shadow: 0 2px 14px #081b1622;
-  font: 500 .88rem var(--sans); padding: 2px 7px; border: 1px solid #fff3;
-}
-.dock[hidden] { display: none; }
-.dock a { padding: 0 13px; min-height: 44px; gap: 10px; }
-.dock a:hover { color: var(--spark); }
-.dock .prev { font-size: 1.25rem; }
-.overview i { width: 5px; height: 5px; margin: -7px 7px 0 0; background: currentColor; box-shadow: 7px 0,0 7px,7px 7px; color: var(--spark); }
-
 /* A directional wash leaves the opposite side of the illustration exposed. */
 .chapter { color: var(--ink); --angle: 90deg; }
 .reverse { --angle: 270deg; }
@@ -232,7 +221,7 @@ dialog::backdrop { background: #001411a6; backdrop-filter: blur(7px); }
   .mast nav > * { min-width: 41px; }
 }
 @media (max-width: 720px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
-  .spread { padding-block: 84px calc(70px + var(--safe)); }
+  .spread { padding-block: 84px calc(4svh + var(--safe)); }
   .start .spread { align-items: flex-end; padding-bottom: max(7svh, 35px); }
   .start .spread::before { background: linear-gradient(0deg,#031711f7, #021911ad 28%,transparent 62%); }
   .title p { max-width: 16em; margin: 1.05em 0; font-size: clamp(1.05rem,4.6vw,1.45rem); }
@@ -276,8 +265,6 @@ dialog::backdrop { background: #001411a6; backdrop-filter: blur(7px); }
   .actions > :first-child { padding-inline: 12px; }
   .chapter p { margin: 12px 0; font-size: .98rem; }
   .enter { margin-top: 14px; }
-  .dock { bottom: 8px; }
-  .chapter .spread { padding-bottom: 69px; }
 }
 @media (orientation: landscape) and (max-height: 620px) {
   .home { --edge: 5vw; }
@@ -301,7 +288,7 @@ html:not(.moving) #photos { background-position: 90% bottom; }
 html:not(.moving) .city::before {
   content: ""; position: absolute; inset: 0;
   --city-width: max(100vw, 150svh);
-  background: url(../img/photographer.svg) no-repeat;
+  background: url(../img/photographer.webp) no-repeat;
   background-size: calc(.31640625 * var(--city-width)) auto;
   background-position: left calc(50vw + .15495 * var(--city-width)) top calc(50svh - .06966 * var(--city-width));
 }
@@ -325,7 +312,7 @@ html:not(.moving) .city::before {
   .places a::before, .places a::after { display: none; }
 }
 
-.no-js :is(.dock, button[data-open]) { display: none; }
+.no-js button[data-open] { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

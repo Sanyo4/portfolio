@@ -6,7 +6,6 @@ const canvas = world.querySelector("canvas");
 const ctx = canvas.getContext("2d", { alpha: false });
 const glow = world.querySelector(".glow");
 const scenes = Array.from(document.querySelectorAll(".scene"));
-const dock = document.querySelector(".dock");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const narrow = matchMedia("(max-width: 720px) and (orientation: portrait), (max-aspect-ratio: 4/5)");
 const clamp = (v, low = 0, high = 1) => Math.max(low, Math.min(high, v));
@@ -16,7 +15,7 @@ function ease(a, b, value) {
   return t * t * (3 - 2 * t);
 }
 
-let w, h, stops, frames, portrait, pending, moving, flight, active = -1;
+let w, h, stops, frames, portrait, pending, moving, flight;
 const mast = document.querySelector(".mast");
 const city = document.querySelector(".city");
 const balcony = document.querySelector(".silhouette");
@@ -52,7 +51,7 @@ function preparePose() {
 function loadArt() {
   const files = {
     clearing: "clearing.webp", bank: "bank.webp", canal: "canal-city.webp",
-    balcony: "balcony.jpg", mist: "balcony-mist.webp", pose: "photographer.svg"
+    balcony: "balcony.jpg", mist: "balcony-mist.webp", pose: "photographer.webp"
   };
   for (const [name, file] of Object.entries(files)) {
     const image = art[name] = new Image();
@@ -141,7 +140,9 @@ function sample(image, columns, rows) {
 // Mix the two palettes continuously while the pixel size grows and recedes.
 // Adjacent resolutions share one crop and the same illustration weight.
 function pixelate(context, photo, illustration, rect, width, progress) {
-  const columns = Math.min(256, Math.round(width / clamp(width / 144, 6, 10)));
+  // The balcony grid divides the 256-column figure exactly, keeping the
+  // gap between the wrist and torso legible even at the coarsest step.
+  const columns = context === closing ? 128 : Math.min(256, Math.round(width / clamp(width / 144, 6, 10)));
   const rows = Math.round(columns * photo.naturalHeight / photo.naturalWidth);
   const steps = [0, 4, 2, 1];
   const phase = (1 - Math.abs(2 * progress - 1)) * (steps.length - 1);
@@ -231,7 +232,7 @@ function exitCave(p) {
 
 // Show the full wide composition on phones. Soft shadow extends beyond
 // its edges until the camera has moved close enough to fill the viewport.
-function panorama(rect) {
+function panorama(rect, fog = 0) {
   const [x, y, width, height] = rect;
   const bottom = y + height;
   ctx.save();
@@ -244,6 +245,10 @@ function panorama(rect) {
     ctx.fillRect(0, bottom - 1, w, h - bottom + 2);
   }
   ctx.drawImage(art.canal, ...rect);
+  if (fogContext && fog > .14 && fog < .56) {
+    drawFog(fog);
+    ctx.drawImage(mist, ...rect);
+  }
   const k = width / 1536;
   ctx.save();
   ctx.beginPath();
@@ -285,8 +290,8 @@ function paint(position) {
   if (position < 1) return exitCave(position);
   // A direct selection travels to the requested landmark in a single shot.
   if (flight) {
-    const { from, to, t } = flight;
-    const shot = frames[from].map((v, i) => mix(v, frames[to][i], t));
+    const { to, t } = flight;
+    const shot = frames[0].map((v, i) => mix(v, frames[to][i], t));
     shot[0] = clamp(shot[0] + w * .08 * Math.sin(t * Math.PI), w - shot[2], 0);
     ctx.imageSmoothingEnabled = false;
     panorama(shot);
@@ -298,7 +303,7 @@ function paint(position) {
   ctx.imageSmoothingEnabled = false;
   const rect = frames[a].map((v, i) => mix(v, frames[a + 1][i], t));
   if (farewell) {
-    panorama(rect);
+    panorama(rect, position - a - 1);
     return;
   }
   // Rise over the rooftops, then dip down the waterway towards the tram.
@@ -309,61 +314,90 @@ function paint(position) {
   panorama(rect);
 }
 
-// Reveal the railing before the skyline. The mist follows the pixel grid.
+// Fog lives in canal coordinates, behind the photographer. The ferry's
+// wake is at (740, 770) and the first reflection under the near bank is
+// at (1040, 800). Rasterize at one cell per four illustration pixels.
 const mist = document.createElement("canvas");
-mist.width = 512;
-mist.height = 768;
-const sky = mist.getContext("2d");
+mist.width = 384;
+mist.height = 256;
+const fogContext = mist.getContext("2d");
+const haze = fogContext?.createImageData(mist.width, mist.height);
+
+// A repeating field of smooth noise keeps the wisps continuous in both
+// scroll directions. Build it once, then move differently sized layers.
+function fogTexture() {
+  const field = new Float32Array(256 * 256);
+  let seed = 37;
+  for (let size = 32; size >= 2; size /= 2) {
+    const n = 256 / size;
+    const grid = Float32Array.from({length: n * n}, () => {
+      seed = Math.imul(seed, 1664525) + 1013904223 | 0;
+      return seed / 2147483648;
+    });
+    for (let y = 0; y < 256; y++) {
+      const row = Math.floor(y / size);
+      const a = row * n, b = (row + 1) % n * n;
+      const dy = ease(0, size, y % size);
+      for (let x = 0; x < 256; x++) {
+        const i = Math.floor(x / size), j = (i + 1) % n;
+        const dx = ease(0, size, x % size);
+        field[y * 256 + x] += Math.sqrt(size / 32) * mix(
+          mix(grid[a+i], grid[a+j], dx), mix(grid[b+i], grid[b+j], dx), dy);
+      }
+    }
+  }
+  return field;
+}
+let ripples;
+function drawFog(progress) {
+  ripples ??= fogTexture();
+  const t = clamp((progress - .14) / .42);
+  const drift = Math.round(t * 58), rise = Math.round(t * t * 106);
+  const spread = ease(0, .64, t);
+  const lift = t * t;
+  const cool = ease(.21, .98, t);
+  // Thin sunlit strands travel out from the wake and merge with the
+  // reflection near the camera before billowing up across the buildings.
+  for (let x = 0; x < mist.width; x++) {
+    const wake = (x - 185 - drift * .55) / (18 + 122 * spread);
+    const bank = (x - 259 - drift * .34) / (11 + 93 * spread);
+    const depth = Math.max(0, 1 - wake * wake, .78 - bank * bank);
+    const water = mix(192, 201, ease(202, 275, x));
+    const height = (5 + 305 * lift) * depth;
+    const softness = 6 + t * 38;
+    for (let y = 0; y < 214; y++) {
+      const i = (y * mist.width + x) * 4;
+      const dy = water - y;
+      if (!depth || dy > height + softness * 3) {
+        haze.data[i+3] = 0;
+        continue;
+      }
+      const billow = ripples[((y + rise) & 255) * 256 + ((x - drift) & 255)];
+      const strand = ripples[((y * 5 + rise * 2) & 255) * 256 + ((x - drift * 2) & 255)];
+      const edge = height - dy + softness * (billow + .4 * strand);
+      const density = ease(-softness, softness, edge) *
+        ease(-13 - 28 * t, 0, dy + 4 * strand) * ease(0, .25, depth);
+      const sun = (1 - cool) * (9 * billow + 6 * strand);
+      haze.data[i] = 255 - 84 * cool + sun;
+      haze.data[i+1] = 249 - 80 * cool + sun;
+      haze.data[i+2] = 215 - 54 * cool + sun;
+      haze.data[i+3] = 255 * density * ease(0, .32, t) *
+        mix(.55 + .16 * strand, 1, cool);
+    }
+  }
+  fogContext.putImageData(haze, 0, 0);
+}
+
 function balconyScene(scene, progress) {
   const photo = moving ? clamp((progress - .61) / .36) : 1;
   scene.style.setProperty("--photo", ease(.24, .95, photo));
-  balcony.hidden = progress <= .25 || photo === 1 || !ready(art.balcony) || !silhouette;
+  balcony.hidden = progress <= .35 || photo === 1 || !ready(art.balcony) || !silhouette;
   if (balcony.hidden) return;
 
   pixelate(closing, art.balcony, silhouette,
     [0, 0, balcony.width, balcony.height], portrait.width, 1 - photo);
-  if (progress >= .585) return;
-
-  // Reproject the exact view underneath the balcony, then lift the fog.
-  const {left, top, width, height} = portrait;
-  sky.clearRect(0, 0, mist.width, mist.height);
-  sky.save();
-  sky.scale(mist.width / width, mist.height / height);
-  sky.drawImage(canvas, -left, -top, w, h);
-  sky.restore();
-
-  const line = (.66 - .28 * ease(.25, .38, progress)
-    - .62 * ease(.38, .615, progress)) * mist.height;
-  const edge = sky.createLinearGradient(0, line - 160, 36, line + 160);
-  edge.addColorStop(0, "#fff");
-  edge.addColorStop(1, "transparent");
-  sky.save();
-  sky.globalCompositeOperation = "destination-in";
-  sky.fillStyle = edge;
-  sky.fillRect(0, 0, mist.width, mist.height);
-  sky.restore();
-
-  closing.save();
-  closing.globalCompositeOperation = "overlay";
-  closing.globalAlpha = .95 * (1 - ease(.35, .59, progress));
-  closing.imageSmoothingEnabled = false;
-  closing.drawImage(mist, 0, 0, balcony.width, balcony.height);
-  closing.restore();
 }
 
-const labels = ["The forest","The canal","My story","Work","43 flights","Photography","Say hello"];
-function setDock(index) {
-  if (index === active) return;
-  active = index;
-  const previous = dock.querySelector(".prev");
-  const next = dock.querySelector(".next");
-  previous.href = index <= 1 ? "#top" : "#" + scenes[index - 1].id;
-  previous.setAttribute("aria-label", "Back to " + labels[index - 1]);
-  const last = index === scenes.length - 1;
-  next.href = last ? "#top" : "#" + scenes[index + 1].id;
-  next.textContent = last ? "Top ↑" : labels[index + 1] + " ↓";
-  dock.querySelector(".overview").style.display = index === 1 ? "none" : "";
-}
 function draw() {
   pending = false;
   const scroll = Math.max(0, window.scrollY);
@@ -376,8 +410,6 @@ function draw() {
   const settled = Math.abs(nearest - position) < .32;
   mast.classList.toggle("paper", !narrow.matches && [2,4,5].includes(nearest) && settled);
   mast.classList.toggle("right", !narrow.matches && nearest === 3 && settled);
-  dock.hidden = position < .97;
-  if (!dock.hidden) setDock(Math.round(position));
   if (moving) paint(position);
   scenes.forEach((scene, i) => {
     // Preserve the extra height needed for zoomed text and short screens.
@@ -393,11 +425,11 @@ function draw() {
     }
     if (i === last) {
       const farewell = position - last + 1;
-      show = ease(.25, .425, farewell);
+      show = ease(.35, .56, farewell);
       balconyScene(scene, farewell);
     }
     if (flight && i === flight.to + 1) show = ease(.28, 1, flight.t);
-    if (flight && i === 1 && flight.from === 0) {
+    if (flight && i === 1) {
       show = 1 - ease(0, .42, flight.t);
       scene.style.setProperty("--lift", flight.t);
     }
@@ -440,8 +472,8 @@ function visit(target, duration, direct) {
   const start = scrollY;
   const destination = target.offsetTop;
   if (!moving) duration = 0;
-  if (moving && direct && scrollY >= stops[1] - 2 && active >= 1 && active <= 5) {
-    flight = {from: active - 1, to: scenes.indexOf(target) - 1, t: 0};
+  if (moving && direct && scrollY >= stops[1] - 2) {
+    flight = {to: scenes.indexOf(target) - 1, t: 0};
     duration = 780;
     window.scrollTo(0, destination);
   }
@@ -469,10 +501,8 @@ document.addEventListener("click", e => {
   e.preventDefault();
   link.closest("dialog")?.close();
   if (location.hash !== link.hash) history.pushState(null, "", link.hash);
-  let duration = 0;
-  if (link.classList.contains("enter")) duration = 4300;
-  else if (link.matches(".next, .prev") && target.id !== "top") duration = target.id === "contact" ? 2900 : 810;
-  visit(target, duration, link.matches(".places a, .overview"));
+  const duration = link.classList.contains("enter") ? 4300 : 0;
+  visit(target, duration, link.matches(".places a"));
 });
 document.addEventListener("focusin", e => {
   const scene = e.target.closest(".scene");
