@@ -13,10 +13,14 @@
   </defs>
   <g clip-path="url(#outline)">
   <use href="#trace" fill="#20191a"/>
-  <!-- Trousers and trouser folds. -->
-  <path fill="#92724f" d="M514 1457 899 1380 920 1436 938 1516 953 1556 965 1636 965 1756 977 2000H740L714 1666 732 2000H489L501 1796 512 1676 506 1556Z"/>
-  <path fill="#d5b37f" d="M518 1448 901 1393 916 1437 938 1536 817 1510 844 1600 777 1506 703 1609 681 1539 657 1680 615 1563 531 1685 543 1482 512 1525Z"/>
-  <path fill="#ffdfa5" d="M518 1473 536 1483 513 1645 511 1542ZM568 1542 636 1517 585 1576 546 1640Z"/>
+  <!-- Washed charcoal denim, with the opening portrait's back pockets. -->
+  <path fill="#24232d" d="M514 1457 899 1380 920 1436 938 1516 953 1556 965 1636 965 1756 977 2000H740L714 1666 732 2000H489L501 1796 512 1676 506 1556Z"/>
+  <path fill="#43414e" d="M519 1460 892 1387 913 1444 934 1528 956 1607 948 1708 915 1640 926 1730 897 1760 866 1651 843 1602 788 1619 760 1726 732 1691 706 1595 682 1667 615 1749 637 1688 540 1778 560 1668 519 1693 511 1558Z"/>
+  <path fill="#555360" d="M518 1470 600 1483 685 1470 668 1575 599 1641 569 1623 528 1675 544 1589 518 1602ZM706 1461 888 1405 910 1466 886 1518 825 1580 735 1597 770 1555Z"/>
+  <path fill="#332f3b" d="M523 1498 650 1490 642 1580 592 1604 531 1588ZM744 1479 883 1441 902 1524 846 1569 766 1556Z"/>
+  <path fill="#4b4956" d="M530 1506 642 1498 635 1571 591 1594 536 1581ZM752 1484 876 1451 893 1521 844 1559 772 1549Z"/>
+  <path fill="none" stroke="#86808a" stroke-width="5" d="M530 1511 641 1502M752 1490 878 1456M690 1473 701 1588"/>
+  <path fill="#958c8a" d="M516 1482 531 1484 516 1568 509 1563ZM524 1617 558 1592 536 1626 515 1671Z"/>
   <!-- Neck, hands, forearms and watch. -->
   <path fill="#542f25" d="M598 787 602 810 581 830 716 834 716 805 711 767 729 746 733 697 623 714Z"/>
   <path fill="#96502b" d="M607 810 598 785 660 789 708 765 705 807 675 815Z"/>
@@ -49,10 +53,15 @@
     <path fill="#925638" d="M375 1055 434 933 475 857 556 824 587 831 512 850 469 886 450 949 409 1028 408 1054 457 1102Z"/>
     <path fill="#f4ae50" d="M369 1061 456 882 496 838 563 821 555 833 498 847 472 874 450 942 427 977 396 1043 384 1067Z"/>
     <path fill="#201a1b" d="M549 824 599 802 726 806 759 828 705 842 632 839ZM819 911 831 958 843 1046 880 1036 833 1077 805 1000Z"/>
-    <!-- Leather camera strap and cream cross-body sling. -->
-    <path fill="none" stroke="#1c1717" stroke-width="19" d="M505 839 Q563 852 549 1080 L564 1370"/>
-    <path fill="none" stroke="#a56737" stroke-width="11" d="M505 839 Q563 852 549 1080 L564 1370"/>
-    <path fill="none" stroke="#f1ad62" stroke-width="4" d="M505 837 Q560 854 546 1080 L561 1370"/>
+    <!-- One leather loop, with a separate run to each camera lug. -->
+    <path id="loop" fill="none" d="M532 1349 Q501 1048 493 854 Q507 836 533 837 Q602 1020 653 1332"/>
+    <use href="#loop" stroke="#1d1516" stroke-width="23"/>
+    <use href="#loop" stroke="#9b562e" stroke-width="14"/>
+    <path fill="none" stroke="#efaa57" stroke-width="5" d="M527 1335 Q496 1048 489 854 Q507 836 529 837 Q597 1020 648 1322"/>
+    <path fill="none" stroke="#372422" stroke-width="21" d="M526 1287 532 1347M642 1270 653 1332"/>
+    <path fill="none" stroke="#be793c" stroke-width="11" d="M526 1287 532 1348M642 1270 653 1332"/>
+    <path fill="none" stroke="#e8c58f" stroke-width="9" d="M518 1292 536 1290M634 1277 652 1274"/>
+    <!-- The cream bag sling sits over the inside strap. -->
     <path fill="#291b1a" d="M526 823 586 817 904 1355 806 1349Z"/>
     <path fill="#c09e76" d="M537 824 575 813 859 1284 825 1306Z"/>
     <path fill="#ffe6b2" d="M535 827 571 817 770 1168 706 1074 642 983 580 888Z"/>
@@ -61,6 +70,7 @@
     <path fill="#ebcb97" d="M775 1220 831 1264 838 1311 889 1386 851 1401 820 1381 791 1358Z"/>
     <path fill="#ffe7b4" d="M780 1233 821 1271 797 1263 833 1341 796 1305Z"/>
     <g transform="translate(530 1333) rotate(-8)">
+      <path fill="none" stroke="#c9b693" stroke-width="6" d="M0 7H-7V23H2M122 7H129V23H120"/>
       <rect width="122" height="83" rx="8" fill="#161b1a"/>
       <path fill="#ece0c4" d="M0 9H16V0H42V9H80V3H108V10H122V27H0Z"/>
       <rect x="7" y="15" width="24" height="12" fill="#334141"/>
