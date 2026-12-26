@@ -16,17 +16,49 @@ function ease(a, b, value) {
   return t * t * (3 - 2 * t);
 }
 
-let w, h, stops, frames, pending, moving, flight, active = -1;
+let w, h, stops, frames, portrait, pending, moving, flight, active = -1;
 const mast = document.querySelector(".mast");
 const city = document.querySelector(".city");
+const balcony = document.querySelector(".silhouette");
+const closing = balcony.getContext("2d", { alpha: false });
 const art = { forest: world.querySelector(".original") };
 const ready = image => image?.complete && image.naturalWidth > 0;
+// Both scenes share one foreground traced in the photograph's coordinates.
+// Place its rail (y=1236) on the canal rail (y=855).
+const pose = {left: 1006, top: 405, width: 486, height: 486 * 2000 / 1334};
+let photographer, silhouette;
+function preparePose() {
+  if (photographer || !ready(art.pose) || !ready(art.mist)) return;
+  photographer = document.createElement("canvas");
+  photographer.width = 256;
+  photographer.height = 384;
+  photographer.getContext("2d").drawImage(art.pose, 0, 0, 256, 384);
+
+  // Reuse the same pixels in shadow. The mug, fingers, curls and arms
+  // therefore cannot drift relative to one another during the dissolve.
+  silhouette = document.createElement("canvas");
+  silhouette.width = 1024;
+  silhouette.height = 1536;
+  const layer = silhouette.getContext("2d");
+  layer.imageSmoothingEnabled = false;
+  layer.drawImage(photographer, 0, 0, 1024, 1536);
+  layer.globalCompositeOperation = "source-in";
+  layer.fillStyle = "#071416";
+  layer.fillRect(0, 0, 1024, 1536);
+  layer.globalCompositeOperation = "destination-over";
+  layer.drawImage(art.mist, 0, 0, 1024, 1536);
+}
+
 function loadArt() {
-  for (const name of ["clearing", "bank", "canal"]) {
+  const files = {
+    clearing: "clearing.webp", bank: "bank.webp", canal: "canal-city.webp",
+    balcony: "balcony.jpg", mist: "balcony-mist.webp", pose: "photographer.svg"
+  };
+  for (const [name, file] of Object.entries(files)) {
     const image = art[name] = new Image();
     image.onload = schedule;
     image.onerror = layout;
-    image.src = "assets/img/" + name + ".webp";
+    image.src = "assets/img/" + file;
   }
 }
 art.forest.addEventListener("load", schedule);
@@ -46,10 +78,11 @@ function frame(zoom, x, y, screenX = .5, screenY = .5) {
           clamp(screenY * h - y * height, h - height, 0), width, height];
 }
 function layout() {
-  moving = !!ctx && !motion.matches && !Object.values(art).some(img => img.complete && !img.naturalWidth);
+  moving = !!ctx && !!closing && !motion.matches && !Object.values(art).some(img => img.complete && !img.naturalWidth);
   root.classList.toggle("moving", moving);
   if (moving && !art.canal) loadArt();
   if (!moving) flight = null;
+  samples.clear();
   stops = scenes.map(scene => scene.offsetTop);
   if (moving) {
     w = world.clientWidth;
@@ -59,27 +92,88 @@ function layout() {
     canvas.height = Math.round(h * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.fillStyle = "#000";
+    // Align the photographer's head with the balcony silhouette and keep
+    // the same projection when drawing the city through the morning mist.
+    const width = narrow.matches ? w : w * .55;
+    const height = width * 2000 / 1334;
+    const top = narrow.matches ? 0 : (balcony.parentElement.clientHeight - height) * .4;
+    portrait = {left: w - width, top, width, height};
+    // At the end of the camera move, the canal foreground fills exactly
+    // the rectangle of the balcony photo, in both orientation layouts.
+    const scale = width / pose.width;
+    const farewell = [portrait.left - pose.left * scale, top - pose.top * scale,
+      1536 * scale, 1024 * scale];
+
     // Canal, footbridge, rooftop gardens, red tram, photographer, farewell.
     const horizon = Math.max(h * .35, Math.min(h * .505, h - w / 1.5 - 74));
     city.style.setProperty("--horizon", horizon + "px");
     frames = narrow.matches ? [
       [0, horizon, w, w / 1.5], frame(1.55, .39, .50, .5, .2),
       frame(1.4, .81, .26, .5, .19), frame(2.32, .48, .69, .21, .28),
-      frame(2.24, .82, .65, .5, .22), frame(1.08, .74, .54)
+      frame(2.22, .806, .636, .5, .208), farewell
     ] : [
       frame(1, .5, .615), frame(1.82, .406, .5, .74, .51),
       frame(1.75, .76, .27, .25, .48), frame(1.88, .48, .69, .77, .73),
-      frame(1.57, .82, .72, .77, .55), frame(1, .56, .5)
+      frame(1.57, .806, .72, .76, .55), farewell
     ];
   }
   draw();
+}
+
+// Subdivide a fixed grid so the edges of each coarse pixel stay in place
+// as its four smaller pixels appear. Both renditions use the same grid.
+const samples = new Map();
+function sample(image, columns, rows) {
+  const key = (image.src || "silhouette") + ":" + columns;
+  if (!samples.has(key)) {
+    const layer = document.createElement("canvas");
+    layer.width = columns;
+    layer.height = rows;
+    const brush = layer.getContext("2d");
+    brush.imageSmoothingQuality = "high";
+    brush.drawImage(image, 0, 0, columns, rows);
+    samples.set(key, layer);
+  }
+  return samples.get(key);
+}
+
+// Run from 0 to 1 in the forest and from 1 to 0 on the balcony.
+// Mix the two palettes continuously while the pixel size grows and recedes.
+// Adjacent resolutions share one crop and the same illustration weight.
+function pixelate(context, photo, illustration, rect, width, progress) {
+  const columns = Math.min(256, Math.round(width / clamp(width / 144, 6, 10)));
+  const rows = Math.round(columns * photo.naturalHeight / photo.naturalWidth);
+  const steps = [0, 4, 2, 1];
+  const phase = (1 - Math.abs(2 * progress - 1)) * (steps.length - 1);
+  const step = Math.floor(phase);
+  const ink = ease(.035, .965, progress);
+  function layer(source, index, opacity) {
+    if (!opacity) return;
+    const scale = steps[index];
+    const image = scale ? sample(source, columns * scale, rows * scale) : source;
+    context.imageSmoothingEnabled = image === photo;
+    context.globalAlpha = opacity;
+    context.drawImage(image, ...rect);
+  }
+  context.save();
+  const fraction = ease(0, 1, phase - step);
+  if (ink < 1) {
+    layer(photo, step, 1);
+    layer(photo, step + 1, fraction);
+  }
+  // Source-over attenuates the preceding layer. Compensate to keep the
+  // total weight of the drawing steady as the pixel grid changes.
+  const next = ink * fraction;
+  if (next < 1) layer(illustration, step, (ink - next) / (1 - next));
+  layer(illustration, step + 1, next);
+  context.restore();
 }
 
 // Silhouette traced in clearing.webp's native coordinates. The clean forest
 // behind the subject and the closer figure move on different depth planes.
 const figure = new Path2D("M748 321 L758 311 L748 282 L752 263 L769 249 L794 238 L815 244 L836 258 L844 286 L835 309 L822 305 L808 333 L833 345 L849 366 L862 424 L882 486 L863 497 L872 553 L878 585 L872 606 L849 617 L849 756 L835 888 L864 907 L846 916 L761 924 L757 899 L726 889 L719 773 L712 590 L682 581 L684 500 L662 482 L687 381 L695 360 L710 346Z");
 function forest(p) {
-  const change = ease(.01, .18, p);
+  const change = clamp((p - .005) / .19);
   const reveal = ease(.2, .26, p);
   const travel = ease(.26, .615, p);
   // Arc around the right shoulder, then return towards the shaded bank.
@@ -87,16 +181,11 @@ function forest(p) {
   const y = mix(.5, .48, travel) - .072 * Math.sin(travel * Math.PI);
   const zoom = 1 / (1 - .88 * travel);
   const background = frame(zoom, x, y);
-  ctx.imageSmoothingEnabled = true;
-  if (change < 1) ctx.drawImage(art.forest, ...background);
-  if (!change) return;
-  ctx.imageSmoothingEnabled = false;
   if (reveal < 1) {
-    ctx.globalAlpha = change;
-    ctx.drawImage(art.clearing, ...background);
-    ctx.globalAlpha = 1;
+    pixelate(ctx, art.forest, art.clearing, background, background[2], change);
     if (!reveal) return;
   }
+  ctx.imageSmoothingEnabled = false;
   // The clean plate only fills the pixels uncovered as the figure moves.
   ctx.globalAlpha = reveal;
   ctx.drawImage(art.bank, ...background);
@@ -155,6 +244,13 @@ function panorama(rect) {
     ctx.fillRect(0, bottom - 1, w, h - bottom + 2);
   }
   ctx.drawImage(art.canal, ...rect);
+  const k = width / 1536;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x, y, width, height);
+  ctx.clip();
+  ctx.drawImage(photographer, x + pose.left * k, y + pose.top * k, pose.width * k, pose.height * k);
+  ctx.restore();
   const soft = Math.min(height * .19, 75);
   if (y > -soft) {
     const forestEdge = ctx.createLinearGradient(0, y, 0, y + soft);
@@ -176,10 +272,12 @@ function panorama(rect) {
 }
 
 function paint(position) {
-  const loaded = position >= 1 ? ready(art.canal) :
+  preparePose();
+  const canalReady = ready(art.canal) && !!photographer;
+  const loaded = position >= 1 ? canalReady :
     position > 0 && ready(art.forest) && ready(art.clearing) &&
     (position <= .2 || ready(art.bank)) &&
-    (position <= .59 || ready(art.canal));
+    (position <= .59 || canalReady);
   canvas.hidden = !loaded;
   glow.style.opacity = ease(.14, .3, position) - .85 * ease(.48, .58, position);
   if (!loaded) return;
@@ -195,15 +293,62 @@ function paint(position) {
     return;
   }
   const a = Math.min(Math.floor(position) - 1, frames.length - 2);
-  const t = ease(.1, .9, position - a - 1);
+  const farewell = a === frames.length - 2;
+  const t = farewell ? ease(.045, .25, position - a - 1) : ease(.1, .9, position - a - 1);
   ctx.imageSmoothingEnabled = false;
   const rect = frames[a].map((v, i) => mix(v, frames[a + 1][i], t));
+  if (farewell) {
+    panorama(rect);
+    return;
+  }
   // Rise over the rooftops, then dip down the waterway towards the tram.
   const arc = Math.sin(Math.PI * t);
   rect[0] = clamp(rect[0] + arc * w * (a % 2 ? -.09 : .09), w - rect[2], 0);
   rect[1] += arc * h * (a % 2 ? .09 : -.09);
   if (!narrow.matches || a > 0) rect[1] = clamp(rect[1], h - rect[3], 0);
   panorama(rect);
+}
+
+// Reveal the railing before the skyline. The mist follows the pixel grid.
+const mist = document.createElement("canvas");
+mist.width = 512;
+mist.height = 768;
+const sky = mist.getContext("2d");
+function balconyScene(scene, progress) {
+  const photo = moving ? clamp((progress - .61) / .36) : 1;
+  scene.style.setProperty("--photo", ease(.24, .95, photo));
+  balcony.hidden = progress <= .25 || photo === 1 || !ready(art.balcony) || !silhouette;
+  if (balcony.hidden) return;
+
+  pixelate(closing, art.balcony, silhouette,
+    [0, 0, balcony.width, balcony.height], portrait.width, 1 - photo);
+  if (progress >= .585) return;
+
+  // Reproject the exact view underneath the balcony, then lift the fog.
+  const {left, top, width, height} = portrait;
+  sky.clearRect(0, 0, mist.width, mist.height);
+  sky.save();
+  sky.scale(mist.width / width, mist.height / height);
+  sky.drawImage(canvas, -left, -top, w, h);
+  sky.restore();
+
+  const line = (.66 - .28 * ease(.25, .38, progress)
+    - .62 * ease(.38, .615, progress)) * mist.height;
+  const edge = sky.createLinearGradient(0, line - 160, 36, line + 160);
+  edge.addColorStop(0, "#fff");
+  edge.addColorStop(1, "transparent");
+  sky.save();
+  sky.globalCompositeOperation = "destination-in";
+  sky.fillStyle = edge;
+  sky.fillRect(0, 0, mist.width, mist.height);
+  sky.restore();
+
+  closing.save();
+  closing.globalCompositeOperation = "overlay";
+  closing.globalAlpha = .95 * (1 - ease(.35, .59, progress));
+  closing.imageSmoothingEnabled = false;
+  closing.drawImage(mist, 0, 0, balcony.width, balcony.height);
+  closing.restore();
 }
 
 const labels = ["The forest","The canal","My story","Work","43 flights","Photography","Say hello"];
@@ -235,21 +380,21 @@ function draw() {
   if (!dock.hidden) setDock(Math.round(position));
   if (moving) paint(position);
   scenes.forEach((scene, i) => {
-    // The city appears only after the cave has cleared. Long chapters retain
-    // their natural extra height for zoomed text and short landscape screens.
+    // Preserve the extra height needed for zoomed text and short screens.
     const d = scroll - stops[i];
     const excess = Math.max(0, scene.firstElementChild.offsetHeight - innerHeight);
     const offset = d < 0 ? d : Math.max(0, d - excess);
     const distance = Math.abs(offset) / innerHeight;
     let show = 1 - ease(.18, .48, distance);
-    if (i === 0) show = 1 - ease(0, .14, position);
+    if (i === 0) show = 1 - ease(0, .105, position);
     if (i === 1) {
       show = ease(.51, .67, position) * (1 - ease(1.1, 1.45, position));
       scene.style.setProperty("--lift", ease(1, 1.53, position));
     }
     if (i === last) {
-      show = ease(last - .8, last - .48, position);
-      scene.style.setProperty("--photo", moving ? ease(last - .38, last - .04, position) : 1);
+      const farewell = position - last + 1;
+      show = ease(.25, .425, farewell);
+      balconyScene(scene, farewell);
     }
     if (flight && i === flight.to + 1) show = ease(.28, 1, flight.t);
     if (flight && i === 1 && flight.from === 0) {
@@ -259,7 +404,8 @@ function draw() {
     if (!moving) show = 1;
     scene.classList.toggle("active", show > .36 && (i !== last || !moving || position > last - .28));
     scene.style.setProperty("--show", show);
-    scene.style.setProperty("--shift", (i === last || i === 1 ? offset : i ? offset * .76 : 0) + "px");
+    const pinned = i === last || i === 1 || (i === last - 1 && offset > 0);
+    scene.style.setProperty("--shift", (pinned ? offset : i ? offset * .76 : 0) + "px");
   });
 }
 function schedule() {
@@ -325,7 +471,7 @@ document.addEventListener("click", e => {
   if (location.hash !== link.hash) history.pushState(null, "", link.hash);
   let duration = 0;
   if (link.classList.contains("enter")) duration = 4300;
-  else if (link.matches(".next, .prev") && target.id !== "top") duration = target.id === "contact" ? 1850 : 810;
+  else if (link.matches(".next, .prev") && target.id !== "top") duration = target.id === "contact" ? 2900 : 810;
   visit(target, duration, link.matches(".places a, .overview"));
 });
 document.addEventListener("focusin", e => {

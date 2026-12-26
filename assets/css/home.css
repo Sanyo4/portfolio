@@ -50,7 +50,7 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: .3em;
 .moving .spread { opacity: var(--show); transform: translateY(var(--shift, 0px)); }
 .moving .scene { pointer-events: none; }
 .moving .scene.active .spread { pointer-events: auto; }
-.moving #photos { padding-bottom: 75svh; }
+.moving #photos { padding-bottom: 110svh; }
 .moving .start { min-height: 245svh; }
 .moving .start .spread { position: sticky; top: 0; }
 .spread::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
@@ -153,8 +153,12 @@ h2 em { color: #426a4a; }
 .prints img:nth-child(2) { position: relative; z-index: 1; margin: 0 -7%; transform: translateY(-6%); }
 .prints img:last-child { transform: rotate(calc(12deg * var(--show))) translateX(calc((var(--show) - 1) * 70%)); }
 .prints:hover img { translate: 0 -6%; }
-.end .spread { flex-direction: column; align-items: flex-start; justify-content: center; gap: 7svh; background: #080c0c url(../img/balcony.jpg) right 40% / 55% auto no-repeat; }
-.silhouette { position: absolute; inset: 0; z-index: -2; background: inherit; background-image: url(../img/balcony-pixel.webp); opacity: calc(1 - var(--photo, 1)); image-rendering: pixelated; }
+.end .spread { overflow: clip; flex-direction: column; align-items: flex-start; justify-content: center; gap: 7svh; background: #080c0c url(../img/balcony.jpg) right 40% / 55% auto no-repeat; }
+/* Match the photograph underneath at every breakpoint. */
+.silhouette {
+  position: absolute; z-index: -2; width: 55%; aspect-ratio: 1334 / 2000;
+  right: 0; top: 40%; transform: translateY(-40%);
+}
 .moving .end :is(.copy,.foot__small) { opacity: var(--photo); transform: translateY(calc(16px * (1 - var(--photo)))); }
 .end .spread::before { background: linear-gradient(90deg,#080c0c 45%,transparent 70%),linear-gradient(0deg,#080c0cc9,transparent 40%); }
 .end em { color: #edffb7; }
@@ -260,6 +264,7 @@ dialog::backdrop { background: #001411a6; backdrop-filter: blur(7px); }
   .seoul svg { width: 94%; left: -100%; top: 54%; color: #134030; }
   .seoul figcaption { font-size: clamp(.85rem,4vw,1.18rem); text-shadow: 0 0 6px var(--paper); margin: 12px -20% 0 -44%; color: var(--ink); white-space: nowrap; }
   #flights .copy { margin-bottom: clamp(0px, 22svh - 155px, 9svh); }
+  .silhouette { width: 100%; top: 0; transform: none; }
   .end .spread { background-size: 100% auto; background-position: center top; justify-content: flex-end; gap: 3svh; padding-top: 42svh; }
   .end .spread::before { background: linear-gradient(0deg,#080c0c 32%, transparent 65%); }
   .end nav { margin-top: 12px; column-gap: 18px; font-size: 1rem; }
@@ -291,10 +296,22 @@ dialog::backdrop { background: #001411a6; backdrop-filter: blur(7px); }
   .end nav { font-size: .92rem; margin-top: 12px; }
 }
 html:not(.moving) .start { background: url(../img/forest.jpg) center / cover; }
-html:not(.moving) main section { background: url(../img/canal.webp) center / cover; }
+html:not(.moving) main section { background: url(../img/canal-city.webp) center / cover; }
 html:not(.moving) #photos { background-position: 90% bottom; }
+html:not(.moving) .city::before {
+  content: ""; position: absolute; inset: 0;
+  --city-width: max(100vw, 150svh);
+  background: url(../img/photographer.svg) no-repeat;
+  background-size: calc(.31640625 * var(--city-width)) auto;
+  background-position: left calc(50vw + .15495 * var(--city-width)) top calc(50svh - .06966 * var(--city-width));
+}
 @media (max-width: 720px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
-  html:not(.moving) main .city { background: #061b16 url(../img/canal.webp) center bottom 10% / 100% auto no-repeat; }
+  html:not(.moving) .city::before {
+    --city-width: 100vw;
+    clip-path: inset(0 0 calc(10svh - 6.667vw) 0);
+    background-position: left 65.495vw top calc(90svh - 33.63vw);
+  }
+  html:not(.moving) main .city { background: #061b16 url(../img/canal-city.webp) center bottom 10% / 100% auto no-repeat; }
 }
 @media (min-aspect-ratio: 4/5) and (min-width: 781px) {
   .mast.paper { background: linear-gradient(90deg, transparent 35%, #06191299 61%, #061912bf); mask-image: linear-gradient(black 55%,transparent); }
