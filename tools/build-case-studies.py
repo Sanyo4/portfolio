@@ -21,6 +21,8 @@ import html
 import re
 from pathlib import Path
 
+from interior import footer, topbar
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "case-studies" / "src"
 OUT = ROOT / "case-studies"
@@ -43,28 +45,6 @@ NATTER = {
     "standfirst": "You talk about your day and a small toad asks up to three questions, then writes the page from your own sentences. Beau and Gonzo are folding into it.",
     "meta": "natter-landing.vercel.app ↗",
 }
-
-SPRITE = """  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n" />
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="d" />
-        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.2 0 0 0 2" result="m" />
-        <feComposite in="d" in2="m" operator="in" />
-      </filter>
-      <symbol id="plane" viewBox="0 0 32 32">
-        <path d="M2 15 L30 3 L21 29 L15 19 Z" fill="#fbfbf8" stroke="#1b2528" stroke-width="1.5" stroke-linejoin="round" />
-        <path d="M30 3 L15 19 L13.5 26.5 L17.8 22" fill="#d9e2e0" stroke="#1b2528" stroke-width="1.5" stroke-linejoin="round" />
-      </symbol>
-      <symbol id="go" viewBox="0 0 16 16">
-        <path d="M4 12 L12 4 M6 4 H12 V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-      </symbol>
-      <symbol id="mail" viewBox="0 0 16 16">
-        <path d="M2 4 H14 V12 H2 Z M2 4 L8 9 L14 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
-      </symbol>
-    </defs>
-  </svg>"""
-
 
 def parse(path):
     text = path.read_text(encoding="utf-8")
@@ -148,7 +128,7 @@ def head(title, description, url, prefix):
   <title>{t}</title>
   <meta name="description" content="{d}" />
   <link rel="canonical" href="{url}" />
-  <meta name="theme-color" content="#d7e3e3" />
+  <meta name="theme-color" content="#061b16" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="sanay.space" />
   <meta property="og:url" content="{url}" />
@@ -167,58 +147,6 @@ def head(title, description, url, prefix):
   <link rel="stylesheet" href="{prefix}assets/css/case-study.css" />
   <script src="{prefix}assets/js/site.js" defer></script>
 </head>
-"""
-
-
-def topbar(prefix, active):
-    cur = ' aria-current="page"' if active == "hub" else ""
-    mcur = ' aria-current="page"' if active == "map" else ""
-    return f"""  <a class="skip" href="#main">Skip to content</a>
-{SPRITE}
-  <header class="cs-top">
-    <div class="wrap topbar">
-      <a class="wordmark" href="{prefix}"><span>sanay<b>.</b>space</span></a>
-      <nav class="topnav" aria-label="Site">
-        <a class="topnav__extra" href="{prefix}#story">Story</a>
-        <a href="{prefix}map/"{mcur}>Full map</a>
-        <a href="{prefix}case-studies/"{cur}>Case studies</a>
-        <a class="topnav__extra" href="{prefix}#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
-"""
-
-
-def pass_link(cls, href, label, dest, icon="go", external=True):
-    ext = ' target="_blank" rel="noopener"' if external else ""
-    label_html = f'<span class="pass__label">{label}</span>' if label else ""
-    return (f'<a class="pass {cls}" href="{href}"{ext}><span class="pass__paper"><span class="pass__body">'
-            f'{label_html}<span class="pass__dest">{dest}</span></span>'
-            f'<span class="pass__stub" aria-hidden="true"><span class="pass__bar"></span><svg><use href="#{icon}" /></svg></span></span></a>')
-
-
-def footer(prefix):
-    return f"""  <footer class="section torn foot foot--small" id="contact">
-    <div class="wrap">
-      <div class="foot__grid">
-        <div>
-          <p class="label">Contact</p>
-          <h2 class="foot__title">Say hello</h2>
-          <p class="foot__where">Based in London.</p>
-        </div>
-        <ul class="passes" aria-label="Find me elsewhere">
-          <li>{pass_link("pass--li", "https://www.linkedin.com/in/sanay-shah/", "LinkedIn", "sanay-shah")}</li>
-          <li>{pass_link("pass--ig", "https://www.instagram.com/_s4nay/", "Instagram", "@_s4nay")}</li>
-          <li>{pass_link("pass--ph", "https://www.instagram.com/sanay.photography/", "Photography", "@sanay<wbr>.photography")}</li>
-          <li>{pass_link("pass--beli", "https://beliapp.co/app/Sanyo14", "", "Beli")}</li>
-          <li class="passes__wide">{pass_link("pass--mail", "https://tally.so/r/GeeyVk", "Contact", "Get in touch", "mail")}</li>
-        </ul>
-      </div>
-      <div class="foot__small">
-        <p class="mono">Sanay · 2026 · <a href="{prefix}">sanay.space</a></p>
-      </div>
-    </div>
-  </footer>
 """
 
 
@@ -272,8 +200,8 @@ def article_page(p, i, posts):
     intro = f'\n        <p class="cs-intro">{inline(p["intro"])}</p>' if p.get("intro") else ""
     ext = ""
     if p.get("link_url"):
-        ext = "\n        <div class=\"cs-ext\">" + pass_link("pass--ph", p["link_url"], "Visit", html.escape(p["link_label"])) + "</div>"
-    shelf = "Things I made" if p["group"] == "made" else "Work"
+        ext = (f'\n          <div class="cs-ext"><a href="{html.escape(p["link_url"], quote=True)}" '
+               f'target="_blank" rel="noopener">{html.escape(p["link_label"])} ↗</a></div>')
 
     def card(q, kind):
         if not q:
@@ -286,17 +214,13 @@ def article_page(p, i, posts):
       </a>"""
 
     return head(f"{p['short_title']} · Sanay", p["standfirst"], url, "../") + f"""<body class="cs-page">
-{topbar("../", "article")}  <div class="cs-progress" aria-hidden="true"><span></span><svg><use href="#plane" /></svg></div>
+{topbar("article")}  <div class="cs-progress" aria-hidden="true"><span></span></div>
 
   <main id="main">
     <article class="cs">
       <header class="cs-head">
         <div class="wrap cs-head__inner">
-          <p class="cs-head__row">
-            <span class="stamp" style="--rot: -5deg">{html.escape(p['kind'])}<strong>{i:02d}/{n:02d}</strong>{html.escape(p['date'])}</span>
-            <a class="cs-back" href="./">&larr; All case studies</a>
-          </p>
-          <p class="label">{shelf}{" · start here" if p["start_here"] else ""}</p>
+          <p class="cs-back"><a href="./">← All case studies</a> · {html.escape(p['kind'])}</p>
           <h1 class="cs-title">{html.escape(p['title'])}</h1>
           <p class="cs-standfirst">{html.escape(p['standfirst'])}</p>
           <p class="cs-meta">
@@ -307,7 +231,7 @@ def article_page(p, i, posts):
       </header>
 
       <div class="wrap">
-        <div class="sheet tape">{intro}
+        <div class="sheet">{intro}
           <div class="prose">
 {md_to_html(p["body"])}
           </div>{ext}
@@ -323,7 +247,7 @@ def article_page(p, i, posts):
     </article>
   </main>
 
-{footer("../")}</body>
+{footer()}</body>
 </html>
 """
 
@@ -332,24 +256,23 @@ def hub_page(posts):
     desc = ("Case studies by Sanay on putting AI into real work at an accountancy "
             "practice and a national pharmacy group, plus the things he's built.")
     return head("Case studies · Sanay", desc, f"{SITE}/case-studies/", "../") + f"""<body class="cs-page">
-{topbar("../", "hub")}
+{topbar("hub")}
   <main id="main">
     <header class="cs-head cs-head--hub">
       <div class="wrap cs-head__inner">
-        <p class="label">Stamped entries</p>
-        <h1 class="cs-title">Case studies</h1>
-        <p class="cs-standfirst">Longer write-ups of the work and the things I've built, in my own words. Firms stay unnamed.</p>
+        <h1 class="cs-title">Case <em>studies.</em></h1>
+        <p class="cs-standfirst">What I built, who used it and what I’d do differently.</p>
       </div>
     </header>
 
-    <section class="section torn writing hub" aria-label="All case studies">
+    <section class="section hub" aria-label="All case studies">
       <div class="wrap">
 {groups(posts, "../case-studies/", True, "h2")}
       </div>
     </section>
   </main>
 
-{footer("../")}</body>
+{footer()}</body>
 </html>
 """
 
@@ -381,15 +304,15 @@ def map_page():
           </ol>
         </section>"""
 
-    wins = "\n".join(f"""            <li class="win rise" style="--c: {c}; --rot: {rot}; --rad: {rad}">
+    wins = "\n".join(f"""            <li class="win rise">
               <span class="win__big">{html.escape(b)}{(" · " + html.escape(d)) if d else ""}</span>
               <span class="win__event">{html.escape(e)}</span>
               <span class="win__note">{html.escape(n)}</span>
-            </li>""" for b, d, e, n, c, rot, rad in m.WINS)
-    prints = "\n".join(f"""          <figure class="print{tape}" style="--r: {r}">
+            </li>""" for b, d, e, n in m.WINS)
+    prints = "\n".join(f"""          <figure class="print">
             <img src="../assets/img/{name}-360.webp" srcset="../assets/img/{name}-360.webp 360w, ../assets/img/{name}-640.webp 640w" sizes="(min-width: 960px) 270px, 220px" width="{w}" height="{h}" alt="{html.escape(alt, quote=True)}" loading="lazy" decoding="async" />
             <figcaption>{html.escape(cap)}</figcaption>
-          </figure>""" for name, w, h, alt, cap, r, tape in m.PRINTS)
+          </figure>""" for name, w, h, alt, cap in m.PRINTS)
     made = "\n".join(f"""            <li>
               <a class="entry rise" href="{href}"{' target="_blank" rel="noopener"' if ext else ""}>
                 <span class="entry__kind">{html.escape(kind)}</span>
@@ -398,31 +321,29 @@ def map_page():
                 <span class="entry__meta">{html.escape(meta)}</span>
               </a>
             </li>""" for href, ext, kind, title, sf, meta in m.MADE)
-    legend = [("work", "Work"), ("leadership", "Leadership and volunteering"), ("education", "Education"), ("wins", "Wins"), ("made", "Things I made")]
+    legend = [("work", "Work"), ("leadership", "Leadership"), ("education", "Education"), ("wins", "Wins"), ("made", "Things I made")]
     chips = "\n".join(f'          <li><a href="#{k}">{t}</a></li>' for k, t in legend)
     desc = ("Everything Sanay has done so far in one place: work, leadership and volunteering, "
             "education, hackathon wins, rowing, theatre and the things he's built.")
     return head("The full map · Sanay", desc, f"{SITE}/map/", "../") + f"""<body class="cs-page map-page">
-{topbar("../", "map")}
+{topbar("map")}
   <main id="main">
     <header class="cs-head cs-head--hub">
       <div class="wrap cs-head__inner">
-        <p class="label">The full map</p>
-        <h1 class="cs-title">Every stop so far</h1>
-        <p class="cs-standfirst">The main page tells the story. This is the whole logbook: every role, prize and course, newest first.</p>
+        <h1 class="cs-title">The full <em>map.</em></h1>
         <ul class="legend" aria-label="Jump to">
 {chips}
         </ul>
       </div>
     </header>
 
-    <div class="section torn logbook map">
+    <div class="section map">
       <div class="wrap">
 {block("work", "Work", m.WORK)}
 {block("leadership", "Leadership and volunteering", m.LEAD)}
 {block("education", "Education", m.EDUCATION)}
         <section class="map-group" id="wins" aria-labelledby="wins-title">
-          <h2 class="group__title" id="wins-title">Wins and other stamps</h2>
+          <h2 class="group__title" id="wins-title">Wins</h2>
           <ul class="wins">
 {wins}
           </ul>
@@ -441,7 +362,7 @@ def map_page():
     </div>
   </main>
 
-{footer("../")}</body>
+{footer()}</body>
 </html>
 """
 

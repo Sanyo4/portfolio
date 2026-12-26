@@ -1,131 +1,55 @@
-/* /hi: the meetup card. One screen, no scrolling on a phone. */
-
 .hi {
-  min-height: 100vh;
+  --scene: url(../img/canal.webp);
+  display: grid; align-items: center;
   min-height: 100svh;
-  display: grid;
-  place-items: center;
-  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
-  background: #153936 url("../img/canal.webp") 70% center / cover;
-  --card: #f7f6ed;
-  --ink: #123a31;
-  overflow-x: clip;
+  padding: max(88px, env(safe-area-inset-top)) 6.5vw max(40px, env(safe-area-inset-bottom));
+  color: var(--cream); background: var(--night);
+  font: 400 1rem/1.5 var(--sans);
 }
-
-
-.card {
-  position: relative;
-  z-index: 1;
-  width: min(430px, 100%);
-  padding: 16px 16px 12px;
-  background: var(--card);
-  border-radius: 4px;
-  box-shadow: var(--shadow-3);
+.hi::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, #041813fa, #041813e6 31%, #041813c4 45%, transparent 67%),
+              var(--scene) 65% center / cover no-repeat;
 }
-
-.card__top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 2px 10px;
-  margin-bottom: 12px;
-  border-bottom: 2px dashed rgba(27, 37, 40, .16);
-  font-family: var(--mono);
-  font-size: .68rem;
-  font-weight: 500;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-.card__route { color: var(--ver-ink); }
-
-.card__who {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.card__photo {
-  width: 92px;
-  height: 92px;
-  flex: none;
-  object-fit: cover;
-  border: 5px solid #fff;
-  box-shadow: var(--shadow-2);
-  transform: rotate(-3deg);
-}
-.card__label {
-  margin: 0 0 2px;
-  font-family: var(--mono);
-  font-size: .66rem;
-  font-weight: 500;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-.card h1 { font-size: clamp(1.7rem, 1.3rem + 2vw, 2.1rem); font-weight: 480; font-variation-settings: "SOFT" 60, "WONK" 1; }
-.card__stamp { position: absolute; right: -2px; top: -6px; font-size: .56rem; padding: 6px 8px 5px; --rot: 12deg; }
-.card__stamp strong { font-size: 1rem; }
-
-.card__hook {
-  margin: 14px 0 14px;
-  font-size: 1.04rem;
-  line-height: 1.45;
-}
-
-.card__links {
-  display: grid;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.card__links li { display: flex; }
-.card__links .pass { --stub: 48px; min-height: 58px; }
-.card__links .pass__dest { font-size: 1.06rem; }
-.card__links .pass__bar { display: none; }
-.card__links .pass__stub { display: grid; padding: 0; }
-
-.card__site {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  margin-top: 6px;
-  font-family: var(--mono);
-  font-size: .74rem;
-  font-weight: 500;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--slate-3);
+.hi main { width: min(42vw, 31rem); }
+.hello { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 32px); margin-bottom: 2rem; }
+.portrait { flex: none; width: 18%; aspect-ratio: .8; border-radius: 50%; transform: rotate(17deg); overflow: hidden; }
+.portrait img { height: 100%; object-fit: cover; transform: rotate(-17deg) scale(1.25); }
+.hi h1 { font: 370 clamp(2.2rem, 4.25vw, 3.9rem)/1.04 var(--serif); letter-spacing: -.055em; word-spacing: .06em; }
+.hi em, .hi a:hover, .hi main nav a:last-child { color: var(--sprout); }
+.hello p { margin: .65rem 0 0; letter-spacing: -.02em; }
+.hi main nav a {
+  display: flex; align-items: center; gap: 1rem;
+  min-height: clamp(46px, 7.6svh, 72px); border-top: 1px solid #faf7e948;
+  font: 400 clamp(1.3rem, 2vw, 1.85rem)/1.2 var(--serif); letter-spacing: -.04em;
   text-decoration: none;
 }
-.card__site:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-@media (max-height: 640px) {
-  .card { padding: 12px 14px 8px; }
-  .card__photo { width: 76px; height: 76px; }
-  .card__hook { margin: 10px 0; font-size: .98rem; }
-  .card__links { gap: 6px; }
-  .card__links .pass { min-height: 48px; }
-  .card__links .pass__body { padding-block: 6px; }
-  .card__site { margin-top: 2px; }
+.hi main nav a:last-child { border-bottom: 1px solid #faf7e948; }
+.hi small { font: .9rem var(--sans); margin-left: auto; color: #d4e1d6; letter-spacing: -.02em; }
+.hi main nav a::after { content: "↗"; font: 400 1.25rem var(--sans); transition: transform .3s var(--ease); }
+.hi main nav a:last-child::after { margin-left: auto; }
+.hi main nav a:hover::after { transform: translate(3px, -3px); }
+.home-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1.4rem; text-underline-offset: .3em; }
+.lost { --scene: url(../img/clearing.webp); }
+.lost h1 { font-size: clamp(3.5rem, 6vw, 7rem); }
+@media (max-width: 850px) and (orientation: portrait), (max-width: 650px) {
+  .hi { align-items: end; padding: max(68px, env(safe-area-inset-top)) 6vw max(2svh, env(safe-area-inset-bottom)); }
+  .hi::before { background: linear-gradient(transparent 12%, #041813de 36%, var(--night) 61%), var(--scene) 75% top / max(100%, 112svh) auto no-repeat; }
+  .hi main { width: min(100%, 31rem); margin-inline: auto; }
+  .hi .brand { font-size: 1.25rem; }
+  .hello { margin-bottom: clamp(14px, 3svh, 26px); }
+  .hello p { font-size: clamp(.82rem, 3.7vw, 1rem); margin-top: .3rem; }
+  .hi h1 { font-size: clamp(2.1rem, 10.4vw, 3.7rem); }
+  .hi main nav a { font-size: clamp(1.12rem, 5.1vw, 1.6rem); gap: .65rem; min-height: clamp(45px, 7.8svh, 76px); }
+  .hi small { font-size: clamp(.7rem, 3.1vw, .9rem); }
+  .home-link { margin-top: 1.5svh; font-size: .93rem; }
+  .lost { padding-bottom: 18svh; }
+  .lost::before {
+    background: linear-gradient(transparent 29%, var(--night) 70%), var(--scene) center top / cover no-repeat;
+  }
+  .lost h1 { font-size: 14vw; }
 }
-
-@media (max-width: 379px) {
-  .card__stamp { right: auto; left: 56px; top: 50px; font-size: .5rem; padding: 5px 6px 4px; --rot: -10deg; }
-  .card__stamp strong { font-size: .85rem; }
-}
-
-@media (max-height: 730px) {
-  .hi { padding-block: 6px; }
-  .card { padding: 12px; }
-  .card__top { margin-bottom: 8px; padding-bottom: 6px; }
-  .card__photo { width: 64px; height: 64px; }
-  .card__hook { font-size: .95rem; margin-block: 8px; }
-  .card__links { gap: 4px; }
-  .card__links .pass { min-height: 44px; }
-  .card__links .pass__body { padding-block: 4px; }
-  .card__links .pass__dest { font-size: 1rem; }
+@media (max-width: 360px), (min-width: 651px) and (max-width: 835px) and (orientation: landscape) {
+  .hi small { display: none; }
+  .hi main nav a::after { margin-left: auto; }
 }

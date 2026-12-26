@@ -14,6 +14,7 @@ from pathlib import Path
 
 import flights_data as data
 import flights_geo as geo
+from interior import footer, topbar
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "flights" / "index.html"
@@ -154,21 +155,20 @@ def build():
     }
 
     first, last = flights[0]["date"], flights[-1]["date"]
-    words = {76: "Seventy-six", 77: "Seventy-seven", 78: "Seventy-eight", 79: "Seventy-nine", 80: "Eighty"}
-    count = words.get(total, str(total))
-    standfirst = (f"{count} flights, {date.fromisoformat(first).strftime('%B %Y')} to {date.fromisoformat(last).strftime('%B %Y')}. "
-                  f"The busy stretch is the year in Singapore: {season_n} flights between August 2024 and July 2025, "
-                  "most of them short hops around East and Southeast Asia. Two legs are in gold: ANA business class to Tokyo and back, in spring 2024.")
+    standfirst = (f"{total} flights from {date.fromisoformat(first).strftime('%B %Y')} to "
+                  f"{date.fromisoformat(last).strftime('%B %Y')}. During my year in Singapore, "
+                  f"I took {season_n} of them in 45 weeks.")
 
     visas, n_countries = stamps(flights)
     page = TEMPLATE.format(
         standfirst=e(standfirst), svg=svg, reel="\n".join(reel), total=total,
         payload=json.dumps(payload, separators=(",", ":")).replace("</", "<\\/"),
-        passes=passes(),
+        topbar=topbar("flights"), footer=footer(),
         stats=stats(flights), visas=visas, countries=WORDS[n_countries] if n_countries < len(WORDS) else n_countries,
     )
     OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(page, encoding="utf-8", newline="\n")
+    with OUT.open("w", encoding="utf-8", newline="\n") as output:
+        output.write(page)
     print(f"{OUT.relative_to(ROOT)}: {total} flights, {len(page) / 1024:.0f} KB")
 
 
@@ -302,13 +302,6 @@ def stats(flights):
         </details>'''
 
 
-def passes():
-    """The contact passes, copied from the full map page so the footers stay identical."""
-    src = (ROOT / "map" / "index.html").read_text(encoding="utf-8")
-    start = src.index('<ul class="passes"', src.index("<footer"))
-    return src[start:src.index("</ul>", start) + 5]
-
-
 TEMPLATE = '''<!DOCTYPE html>
 <html lang="en-GB" class="no-js">
 <head>
@@ -318,7 +311,7 @@ TEMPLATE = '''<!DOCTYPE html>
   <title>Flights · Sanay</title>
   <meta name="description" content="Every flight Sanay has taken since 2022 on an in-flight map, including the 43 flights in 45 weeks of the year in Singapore." />
   <link rel="canonical" href="https://sanay.space/flights/" />
-  <meta name="theme-color" content="#d7e3e3" />
+  <meta name="theme-color" content="#061b16" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="sanay.space" />
   <meta property="og:url" content="https://sanay.space/flights/" />
@@ -337,47 +330,27 @@ TEMPLATE = '''<!DOCTYPE html>
   <script src="../assets/js/flights.js" defer></script>
 </head>
 <body class="cs-page flights-page">
-  <a class="skip" href="#main">Skip to content</a>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+{topbar}  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="plane" viewBox="0 0 32 32">
         <path d="M2 15 L30 3 L21 29 L15 19 Z" fill="#fbfbf8" stroke="#1b2528" stroke-width="1.5" stroke-linejoin="round" />
         <path d="M30 3 L15 19 L13.5 26.5 L17.8 22" fill="#d9e2e0" stroke="#1b2528" stroke-width="1.5" stroke-linejoin="round" />
       </symbol>
-      <symbol id="go" viewBox="0 0 16 16">
-        <path d="M4 12 L12 4 M6 4 H12 V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-      </symbol>
-      <symbol id="mail" viewBox="0 0 16 16">
-        <path d="M2 4 H14 V12 H2 Z M2 4 L8 9 L14 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
-      </symbol>
     </defs>
   </svg>
-  <header class="cs-top">
-    <div class="wrap topbar">
-      <a class="wordmark" href="../"><span>sanay<b>.</b>space</span></a>
-      <nav class="topnav" aria-label="Site">
-        <a class="topnav__extra" href="../#story">Story</a>
-        <a href="../map/">Full map</a>
-        <a href="../case-studies/">Case studies</a>
-        <a class="topnav__extra" href="../#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
-
   <main id="main" class="flights">
     <header class="cs-head cs-head--hub">
       <div class="wrap cs-head__inner">
-        <p class="label">Flight log</p>
-        <h1 class="cs-title">Every flight since 2022</h1>
+        <h1 class="cs-title">Flight <em>log.</em></h1>
         <p class="cs-standfirst">{standfirst}</p>
       </div>
     </header>
 
-    <div class="section torn logbook fl">
+    <div class="section fl">
       <div class="wrap">
-        <p class="label fl__label js-only">In-flight map</p>
+        <p class="fl__label js-only">Choose a flight below the map to follow its route. The gold lines mark my ANA flights to Tokyo and back.</p>
         <figure class="screen-fig js-only">
-          <div class="screen tape tape--corner">
+          <div class="screen">
           <div class="screen__glass">
       {svg}
             <div class="readout" id="readout" aria-hidden="true">
@@ -417,22 +390,7 @@ TEMPLATE = '''<!DOCTYPE html>
 
   <script type="application/json" id="flights">{payload}</script>
 
-  <footer class="section torn foot foot--small" id="contact">
-    <div class="wrap">
-      <div class="foot__grid">
-        <div>
-          <p class="label">Contact</p>
-          <h2 class="foot__title">Say hello</h2>
-          <p class="foot__where">Based in London.</p>
-        </div>
-        {passes}
-      </div>
-      <div class="foot__small">
-        <p class="mono">Sanay · 2026 · <a href="../">sanay.space</a></p>
-      </div>
-    </div>
-  </footer>
-</body>
+{footer}</body>
 </html>
 '''
 

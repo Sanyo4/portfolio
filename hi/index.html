@@ -6,7 +6,7 @@
   <title>Hi, I'm Sanay</title>
   <meta name="description" content="Sanay. I took 43 flights in 45 weeks doing street photography. Now I run Vedas. Instagram, photography, LinkedIn, Workings by Vedas and email." />
   <link rel="canonical" href="https://sanay.space/hi/" />
-  <meta name="theme-color" content="#d7e3e3" />
+  <meta name="theme-color" content="#061b16" />
   <meta property="og:type" content="profile" />
   <meta property="og:site_name" content="sanay.space" />
   <meta property="og:url" content="https://sanay.space/hi/" />
@@ -23,51 +23,26 @@
   <link rel="stylesheet" href="../assets/css/hi.css" />
 </head>
 <body class="hi">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n" />
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="d" />
-        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.2 0 0 0 2" result="m" />
-        <feComposite in="d" in2="m" operator="in" />
-      </filter>
-      <symbol id="go" viewBox="0 0 16 16">
-        <path d="M4 12 L12 4 M6 4 H12 V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-      </symbol>
-      <symbol id="mail" viewBox="0 0 16 16">
-        <path d="M2 4 H14 V12 H2 Z M2 4 L8 9 L14 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
-      </symbol>
-    </defs>
-  </svg>
-
-
-  <main class="card">
-    <div class="card__top">
-      <span class="card__brand">Boarding pass</span>
-      <span class="card__route">LDN <span aria-hidden="true">&rarr;</span> HI</span>
-    </div>
-
-    <header class="card__who">
-      <img class="card__photo" src="../assets/img/portrait-240.webp" srcset="../assets/img/portrait-240.webp 240w, ../assets/img/portrait-480.webp 480w" sizes="92px" width="240" height="240" alt="Sanay smiling under a covered walkway, headphones round his neck." fetchpriority="high" />
+  <header class="topbar">
+    <a class="brand" href="../"><img src="../assets/img/favicon.svg" width="28" height="28" alt="" />sanay.space</a>
+  </header>
+  <main>
+    <div class="hello">
+      <div class="portrait"><img src="../assets/img/portrait-240.webp" srcset="../assets/img/portrait-480.webp 2x" width="240" height="240" alt="" /></div>
       <div>
-        <p class="card__label">Passenger</p>
-        <h1>Sanay</h1>
+        <h1>Hi, I’m <em>Sanay.</em></h1>
+        <p>I run Vedas and take street photos.</p>
       </div>
-      <span class="stamp card__stamp" aria-hidden="true">43 flights<strong>45</strong>weeks</span>
-    </header>
-
-    <p class="card__hook">I took 43 flights in 45 weeks doing street photography. Now I run Vedas, my own company.</p>
-
-    <ul class="card__links">
-      <li><a class="pass pass--ig" href="https://www.instagram.com/_s4nay/" rel="me noopener"><span class="pass__paper"><span class="pass__body"><span class="pass__label">Instagram</span><span class="pass__dest">@_s4nay</span></span><span class="pass__stub" aria-hidden="true"><span class="pass__bar"></span><svg><use href="#go" /></svg></span></span></a></li>
-      <li><a class="pass pass--ph" href="https://www.instagram.com/sanay.photography/" rel="me noopener"><span class="pass__paper"><span class="pass__body"><span class="pass__label">Photography</span><span class="pass__dest">@sanay.photography</span></span><span class="pass__stub" aria-hidden="true"><span class="pass__bar"></span><svg><use href="#go" /></svg></span></span></a></li>
-      <li><a class="pass pass--beli" href="https://beliapp.co/app/Sanyo14" rel="me noopener"><span class="pass__paper"><span class="pass__body"><span class="pass__dest">Beli</span></span><span class="pass__stub" aria-hidden="true"><span class="pass__bar"></span><svg><use href="#go" /></svg></span></span></a></li>
-      <li><a class="pass pass--li" href="https://www.linkedin.com/in/sanay-shah/" rel="me noopener"><span class="pass__paper"><span class="pass__body"><span class="pass__label">LinkedIn</span><span class="pass__dest">Work profile</span></span><span class="pass__stub" aria-hidden="true"><span class="pass__bar"></span><svg><use href="#go" /></svg></span></span></a></li>
-      <li><a class="pass pass--vd" href="https://vedas.cloud" rel="noopener"><span class="pass__paper"><span class="pass__body"><span class="pass__label">Workings by Vedas</span><span class="pass__dest">vedas.cloud</span></span><span class="pass__stub" aria-hidden="true"><span class="pass__bar"></span><svg><use href="#go" /></svg></span></span></a></li>
-      <li><a class="pass pass--mail" href="https://tally.so/r/GeeyVk" target="_blank" rel="noopener"><span class="pass__paper"><span class="pass__body"><span class="pass__label">Contact</span><span class="pass__dest">Get in touch</span></span><span class="pass__stub" aria-hidden="true"><span class="pass__bar"></span><svg><use href="#mail" /></svg></span></span></a></li>
-    </ul>
-
-    <a class="card__site" href="../">The full site, sanay.space <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <nav aria-label="My links">
+      <a href="https://www.instagram.com/_s4nay/" rel="me noopener">Instagram <small>@_s4nay</small></a>
+      <a href="https://www.instagram.com/sanay.photography/" rel="me noopener">Photography <small>@sanay.photography</small></a>
+      <a href="https://beliapp.co/app/Sanyo14" rel="me noopener">Beli <small>Sanyo14</small></a>
+      <a href="https://www.linkedin.com/in/sanay-shah/" rel="me noopener">LinkedIn <small>sanay-shah</small></a>
+      <a href="https://vedas.cloud" rel="noopener">Workings by Vedas <small>vedas.cloud</small></a>
+      <a href="https://tally.so/r/GeeyVk" target="_blank" rel="noopener">Get in touch</a>
+    </nav>
+    <a class="home-link" href="../">Explore my portfolio →</a>
   </main>
 </body>
 </html>

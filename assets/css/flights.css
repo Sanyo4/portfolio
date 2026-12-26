@@ -2,39 +2,40 @@
    Without JS the screen is hidden and the reel is a plain list by trip. */
 
 .flights {
-  --scr-sea: #0f1a22;
-  --scr-land: #223440;
-  --scr-coast: #3b4f59;
-  --scr-grat: #18262f;
-  --scr-trail: #9fb0b7;
-  --scr-route: #e8694d;
-  --scr-gold: #e3bd5e;
-  --scr-gold-trail: #c9a650;
-  --scr-dot: #647a86;
-  --scr-text: #d7e3e3;
-  --gold: #c9a650;
+  --slate-1: #afcdbb;
+  --slate-2: #59836e;
+  --slate-3: #285844;
+  --slate-4: #0b3029;
+  --scr-sea: #082521;
+  --scr-land: #245343;
+  --scr-coast: #3e7560;
+  --scr-grat: #13372f;
+  --scr-trail: #afcdbb;
+  --scr-route: #dcfc89;
+  --scr-gold: #ffd16a;
+  --scr-gold-trail: #dfad47;
+  --scr-dot: #77a38c;
+  --scr-text: #ecf1da;
+  --gold: #dfad47;
 }
 
 .no-js .js-only { display: none; }
 
-.fl { padding-top: clamp(40px, 6vw, 72px); }
-.fl__label { margin-bottom: 14px; text-align: center; }
+.fl__label { margin: 0 auto 20px; font-size: .96rem; text-align: center; color: var(--ink-2); }
 
 /* ---------- the screen ---------- */
 
 .screen-fig { width: min(100%, calc(62svh * 2)); margin: 0 auto; }
 .screen {
   position: relative;
-  padding: 10px;
-  background: var(--slate-4);
-  border-radius: 14px;
-  box-shadow: var(--shadow-3);
+  border-radius: clamp(18px, 3.2vw, 46px);
+  box-shadow: 0 12px 38px -15px #0b302959;
 }
 .screen__glass {
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: inherit;
   background: var(--scr-sea);
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .6), inset 0 2px 6px rgba(0, 0, 0, .5);
 }
@@ -120,7 +121,7 @@
   align-items: end;
   gap: 4px 12px;
   padding: 9px 12px 10px;
-  background: rgba(15, 26, 34, .82);
+  background: rgba(8, 37, 33, .82);
   border-top: 1px solid rgba(215, 227, 227, .14);
   color: var(--scr-text);
 }
@@ -371,13 +372,13 @@
 .passport { margin-top: clamp(64px, 9vw, 104px); }
 .passport__head { max-width: 40rem; margin-bottom: clamp(24px, 4vw, 36px); }
 .passport__head .label { margin-bottom: 10px; color: var(--slate-3); }
-.passport__title { font-size: clamp(1.8rem, 1.3rem + 2.2vw, 2.8rem); font-weight: 450; }
+.passport__title { font-size: clamp(2.5rem, 4vw, 4.5rem); font-style: italic; }
 .passport__lead { margin-top: 12px; color: var(--ink-2); }
 
 .passport__page {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
   gap: 26px 6px;
   margin: 0;
   padding: clamp(34px, 5vw, 48px) clamp(16px, 4vw, 40px) clamp(24px, 4vw, 40px);
@@ -386,8 +387,8 @@
     repeating-linear-gradient(0deg, transparent 0 27px, rgba(100, 122, 134, .07) 27px 28px),
     radial-gradient(ellipse at 50% 40%, rgba(201, 214, 194, .35), transparent 70%),
     var(--card);
-  border-radius: 10px;
-  box-shadow: var(--shadow-2);
+  border-radius: 24px;
+  box-shadow: var(--shadow-1);
 }
 .passport__page::before {
   content: "Visas \00b7  Visas \00b7  Visas";
@@ -478,7 +479,7 @@
 }
 
 @media (min-width: 760px) {
-  .passport__page { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 36px 18px; }
+  .passport__page { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 36px 18px; }
   .visa { grid-template-rows: 118px auto; }
   .visa__ink { width: 112px; }
   .visa--oval .visa__ink { width: 124px; }
@@ -538,7 +539,7 @@
   border-radius: 8px;
   overflow: hidden;
 }
-.nerd__stat { padding: 12px 14px; background: #1f2c33; }
+.nerd__stat { padding: 12px 14px; background: #123a31; }
 .nerd dt { font-family: var(--mono); font-size: .6rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--slate-1); }
 .nerd__stat dd { margin: 4px 0 0; }
 .nerd__stat strong { display: block; font-size: clamp(1.15rem, .95rem + 1vw, 1.45rem); font-weight: 500; line-height: 1.15; white-space: nowrap; color: #f4f5f1; }

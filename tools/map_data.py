@@ -125,21 +125,21 @@ EDUCATION = [
 ]
 
 WINS = [
-    ("Tooling winner", "Jun 2025", "Hack the Law, LLM x Law", "University of Cambridge. Grand finalists too, with a tool that makes dense financial regulation searchable.", "var(--ver)", "-3deg", "14px"),
-    ("Golden Glasses", "", "Smart glasses bootcamp, NUS", "Most engaging presentation, for an app on AR glasses that warns travellers about risky areas.", "var(--slate-3)", "2.5deg", "4px"),
-    ("1st prize", "", "Design Innovation Day", "MiFutures, run by Fintech Wales.", "var(--sage-4)", "-1.5deg", "26px 6px"),
-    ("Finalist", "", "Web3 hackathon", "EasyA, VeChain and BCG. I entered solo.", "var(--ver)", "2deg", "4px"),
-    ("First build", "Spring 2026", "Cerebral Valley, Zero to Agent", "A hackathon in London, where I built the first version of Gonzo.", "var(--slate-3)", "-2deg", "14px"),
-    ("Only student", "", "TFW and Amey Consulting hackathon", "The one student in a team of industry professionals, building an MVP for TFW 2.0.", "var(--sage-4)", "1.5deg", "26px 6px"),
-    ("National B final", "", "Rowing, under-15 coxed four", "We won it. I was the cox.", "var(--slate-3)", "-2.5deg", "4px"),
-    ("Lady Macbeth", "", "School theatre, Whitgift", "Also in the first student-led play, Another Country, and scouted by an acting agency at 15.", "var(--ver)", "3deg", "14px"),
+    ("Tooling winner", "Jun 2025", "Hack the Law, LLM x Law", "University of Cambridge. Grand finalists too, with a tool that makes dense financial regulation searchable."),
+    ("Golden Glasses", "", "Smart glasses bootcamp, NUS", "Most engaging presentation, for an app on AR glasses that warns travellers about risky areas."),
+    ("1st prize", "", "Design Innovation Day", "MiFutures, run by Fintech Wales."),
+    ("Finalist", "", "Web3 hackathon", "EasyA, VeChain and BCG. I entered solo."),
+    ("First build", "Spring 2026", "Cerebral Valley, Zero to Agent", "A hackathon in London, where I built the first version of Gonzo."),
+    ("Only student", "", "TFW and Amey Consulting hackathon", "The one student in a team of industry professionals, building an MVP for TFW 2.0."),
+    ("National B final", "", "Rowing, under-15 coxed four", "We won it. I was the cox."),
+    ("Lady Macbeth", "", "School theatre, Whitgift", "Also in the first student-led play, Another Country, and scouted by an acting agency at 15."),
 ]
 
 PRINTS = [
-    ("cam-stage", 360, 240, "Me with a microphone presenting at the Hack the Law hackathon in Cambridge, a teammate beside me.", "Hack the Law, Cambridge", "-2deg", " tape"),
-    ("glasses", 360, 240, "The smart glasses bootcamp team lined up with our certificate at NUS.", "Golden Glasses, NUS", "-1.5deg", " tape tape--ver"),
-    ("web3", 360, 270, "Me and another participant giving a thumbs up at the Web3 hackathon.", "Web3 hackathon, finalist", "2deg", ""),
-    ("treehouse", 360, 166, "The Treehouse Innovation team at the Legal Tech Talk booth.", "Treehouse at Legal Tech Talk", "2.5deg", " tape"),
+    ("cam-stage", 360, 240, "Me with a microphone presenting at the Hack the Law hackathon in Cambridge, a teammate beside me.", "Hack the Law, Cambridge"),
+    ("glasses", 360, 240, "The smart glasses bootcamp team lined up with our certificate at NUS.", "Golden Glasses, NUS"),
+    ("web3", 360, 270, "Me and another participant giving a thumbs up at the Web3 hackathon.", "Web3 hackathon, finalist"),
+    ("treehouse", 360, 166, "The Treehouse Innovation team at the Legal Tech Talk booth.", "Treehouse at Legal Tech Talk"),
 ]
 
 MADE = [
