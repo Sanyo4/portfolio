@@ -4,9 +4,18 @@
   <meta charset="utf-8">
   <title>Sanay · Social preview</title>
   <link rel="stylesheet" href="../assets/css/site.css">
-  <link rel="stylesheet" href="../assets/css/home.css">
   <style>
-    .hero { height: 630px; grid-template-rows: 1fr; padding-block: 40px; }
+    body { color: #123a31; background: #f7f6ed; }
+    body::before { display: none; }
+    .hero { isolation: isolate; position: relative; display: grid; align-items: center; height: 630px; padding: 0 6%; }
+    .brand { display: flex; gap: 8px; align-items: center; font: 550 1.5rem var(--serif); letter-spacing: -.055em; }
+    h1 { font: 390 101px/.94 var(--serif); letter-spacing: -.054em; }
+    em { display: block; font-weight: 370; }
+    p { font: 400 18px/1.5 var(--sans); margin-top: 32px; }
+    .scene, .scene::after { position: absolute; inset: 0; }
+    .scene { z-index: -1; overflow: hidden; }
+    .scene img { position: absolute; width: 100%; height: 100%; object-fit: cover; transform: translateX(9%); }
+    .scene::after { content: ""; background: linear-gradient(90deg,#f7f6ed 10%,#f7f6eddf 32%,transparent 62%); }
     .brand { margin-bottom: 48px; }
     .intro p { margin-bottom: 0; }
   </style>

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <script>document.documentElement.classList.replace("no-js", "js");</script>
+
   <title>Sanay · Work, photography and 43 flights in 45 weeks</title>
   <meta name="description" content="I took 43 flights in 45 weeks doing street photography. Now I run Vedas, which makes Workings for UK accounting firms. Based in London." />
   <link rel="canonical" href="https://sanay.space/" />
-  <meta name="theme-color" content="#f7f6ed" />
+  <meta name="theme-color" content="#0b1915" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="sanay.space" />
   <meta property="og:url" content="https://sanay.space/" />
@@ -24,98 +24,169 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/css/site.css" />
   <link rel="stylesheet" href="assets/css/home.css" />
-  <link rel="stylesheet" href="assets/css/home-motion.css" />
+  <link rel="preload" href="assets/img/forest.jpg" as="image" fetchpriority="high" />
   <script src="assets/js/home.js" defer></script>
 </head>
-<body class="home">
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header id="top">
-    <div class="hero">
-      <div class="mast">
-        <a class="brand" href="./" aria-current="page"><img src="assets/img/favicon.svg" alt="" width="30" height="30" />sanay.space</a>
-        <nav id="links" aria-label="Main">
-          <a href="#story">Story</a>
-          <a href="#work">Work</a>
-          <a href="#photos">Photos</a>
-          <a href="flights/">Flights</a>
-          <a href="#case-studies">Writing</a>
-        </nav>
-        <a class="hello" href="https://tally.so/r/GeeyVk" target="_blank" rel="noopener">Get in touch <span aria-hidden="true">↗</span></a>
-        <button class="toggle" aria-expanded="false" aria-controls="links" aria-label="Menu"><span></span></button>
-      </div>
-      <div class="intro">
+<body class="home" id="top">
+  <a class="skip" href="#main">Skip the forest</a>
+  <header class="mast">
+    <a class="brand" href="#top"><img src="assets/img/favicon.svg" width="28" height="28" alt="" />sanay.space</a>
+    <nav aria-label="Connect">
+      <a href="https://www.linkedin.com/in/sanay-shah/" rel="me" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h18v18H3z"/><path stroke="#10221e" stroke-width="2.4" fill="none" d="M7.5 10v8m4-8v8m0-4a3 3 0 0 1 6 0v4"/><circle cx="7.5" cy="7" r="1.4" fill="#10221e"/></svg><span>LinkedIn ↗</span></a>
+      <a href="https://www.instagram.com/_s4nay/" rel="me" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.8" r=".5"/></svg><span>Instagram ↗</span></a>
+      <a class="touch" href="https://tally.so/r/GeeyVk">Get in touch ↗</a>
+      <button class="menu" data-open="index" aria-label="Open index"><span>Index</span><i></i></button>
+    </nav>
+  </header>
+  <div class="world" aria-hidden="true">
+    <img class="original" src="assets/img/forest.jpg" alt="" fetchpriority="high" width="2000" height="1333" />
+    <canvas></canvas>
+    <div class="glow"></div>
+  </div>
+  <section class="scene start" aria-label="Introduction">
+    <div class="spread">
+      <div class="title">
         <h1>Hi, I’m <em>Sanay.</em></h1>
-        <p>On exchange in Singapore, I took <a href="flights/">43 flights in 45 weeks</a> with my camera. Now I run <a href="https://vedas.cloud">Vedas</a>, building software for UK accounting firms.</p>
-        <div class="intro-actions">
-          <a class="explore" href="#story"><span aria-hidden="true">↓</span> How I got here</a>
-          <a class="hello" href="hi/">My links <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <div class="scene">
-        <div class="frame">
-          <img src="assets/img/canal.webp" width="1536" height="1024" alt="A pixel art photographer watches a red water tram through a canopy of green in an imagined canal city." fetchpriority="high" />
-        </div>
+        <p>I run <a href="https://vedas.cloud">Vedas</a> and take <a href="#photos">street photographs</a>.</p>
+        <a class="enter" href="#main"><span>↓</span> Scroll to enter</a>
       </div>
     </div>
-  </header>
-
-  <main id="main">
-    <section class="section story" id="story" aria-labelledby="story-title">
-      <div class="wrap">
-        <div class="story__head">
-          <h2 class="section__title" id="story-title">My story</h2>
-          <a class="map-link" href="map/">Full map →</a>
-        </div>
-        <figure class="story__opening">
-          <figcaption>Seoul, <em>Halloween ’24</em></figcaption>
-          <div class="story__portrait">
-            <img src="assets/img/travel-360.webp" srcset="assets/img/travel-360.webp 360w, assets/img/travel-540.webp 540w, assets/img/travel-810.webp 810w" sizes="(max-width: 600px) 38vw, (max-width: 960px) 34vw, 320px" width="360" height="480" alt="Me in sunglasses climbing a sunlit staircase above a city street." loading="lazy" decoding="async" />
+  </section>
+  <main>
+    <section class="scene city" id="main" aria-label="Explore the canal">
+      <div class="spread">
+        <nav class="places" aria-label="Places on the canal">
+          <a href="#story">My story</a>
+          <a href="#work">Work</a>
+          <a href="#flights">43 flights</a>
+          <a href="#photos">Photography</a>
+        </nav>
+      </div>
+    </section>
+    <section class="scene chapter" id="story" aria-label="My story">
+      <div class="spread">
+        <div class="copy">
+          <h2>My <em>story</em></h2>
+          <p>In South London I played Lady Macbeth and coxed a rowing four. A few years later, I left Cardiff for a year in Singapore.</p>
+          <div class="duo">
+            <img src="assets/img/play-440.webp" alt="Me on stage in a school play" width="440" height="550" />
+            <img src="assets/img/rowing-360.webp" alt="Me coxing a four" width="360" height="180" />
           </div>
+          <div class="actions"><button data-open="life">Read my story <span>+</span></button><a href="map/">Full map →</a></div>
+        </div>
+      </div>
+    </section>
+    <section class="scene chapter reverse" id="work" aria-label="Work">
+      <div class="spread">
+        <div class="copy">
+          <span class="kicker">Founder · Vedas</span>
+          <h2>Building <em>Workings</em></h2>
+          <p>I make software for UK accountants. Workings turns a folder of client files into a draft set of accounts and a short list of questions.</p>
+          <div class="actions"><a href="https://vedas.cloud">Visit Vedas ↗</a><button data-open="jobs">Experience <span>+</span></button></div>
+        </div>
+      </div>
+    </section>
+    <section class="scene chapter" id="flights" aria-label="Travel">
+      <div class="spread">
+        <div class="copy">
+          <h2>43 flights<br /><em>in 45 weeks</em></h2>
+          <p>While I was on exchange in Singapore, I kept a log of every flight.</p>
+          <a class="action" href="flights/">Open the flight log →</a>
+        </div>
+        <figure class="seoul">
+          <div><img src="assets/img/travel-540.webp" alt="Me on a sunlit staircase in Seoul" width="540" height="720" /></div>
+          <figcaption>Seoul, Halloween ’24</figcaption>
+          <svg viewBox="0 0 360 150" fill="none" aria-hidden="true">
+            <path d="M4 60 Q55 134 147 105 C240 76 164 17 156 72 S274 166 343 32" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6"/>
+            <path fill="currentColor" d="M338 23 336 5l4-3 9 13 7-11q5-4 3 4l-5 12 5 15-4 3-8-11-8 7-1 7-4 2-1-10-7-6 4-2 5 2Z"/>
+          </svg>
         </figure>
-
-        <div class="route">
-          <ol class="route__list">
-            <li class="beat">
-              <span class="beat__stop" aria-hidden="true">01</span>
-              <div class="beat__card">
-                <span class="label">South London</span>
-                <h3>Stage and river</h3>
-                <p>I went on stage in a dress and makeup as Lady Macbeth. I was in my school’s first student-led play and got scouted by an acting agency at 15. At the same time, I coxed an under-15 four that won a national B final.</p>
-              </div>
-              <div class="beat__media">
-                <figure class="print play">
-                  <img src="assets/img/play-320.webp" srcset="assets/img/play-320.webp 320w, assets/img/play-440.webp 440w, assets/img/play-560.webp 560w" sizes="(min-width: 960px) 250px, 55vw" width="320" height="400" alt="Me on stage in a school play, mid-line, in a long coat against a dark set." loading="lazy" decoding="async" />
-                  <figcaption>School theatre</figcaption>
-                </figure>
-                <figure class="print rowing">
-                  <img src="assets/img/rowing-360.webp" srcset="assets/img/rowing-360.webp 360w, assets/img/rowing-640.webp 640w" sizes="(min-width: 960px) 250px, 55vw" width="360" height="180" alt="Me coxing a rowing four at the national finals." loading="lazy" decoding="async" />
-                  <figcaption>The cox</figcaption>
-                </figure>
-              </div>
-            </li>
-
-            <li class="beat">
-              <span class="beat__stop" aria-hidden="true">02</span>
-              <div class="beat__card">
-                <span class="label">Singapore · Sep 2024 to May 2025</span>
-                <h3>A year at SUTD</h3>
-                <p>I spent a year on exchange at SUTD in Singapore. Between lectures and flights, I shot street photography on a Fujifilm.</p>
-                <p>I also mentored a student team for STEAMunity, who won Best Prototype and presented to the Deputy Prime Minister, and did research for ALITA, a legal innovation group in Asia-Pacific.</p>
-              </div>
-              <div class="beat__media">
-                <figure class="print print--wide">
-                  <img src="assets/img/steamunity-400.webp" srcset="assets/img/steamunity-400.webp 400w, assets/img/steamunity-560.webp 560w, assets/img/steamunity-720.webp 720w" sizes="(min-width: 960px) 330px, 80vw" width="400" height="303" alt="Me with the STEAMunity student team and Deputy Prime Minister Heng Swee Keat, the students holding their award and their plant sensor project." loading="lazy" decoding="async" />
-                  <figcaption>STEAMunity, Best Prototype</figcaption>
-                </figure>
-              </div>
-            </li>
-
-            <li class="strip" aria-label="Frames from the road">
-              <div class="strip__head">
-                <p class="label">Frames from the road</p>
-              </div>
-              <div class="strip__scroller" tabindex="0" role="group" aria-label="Photos of me travelling, 2025">
+      </div>
+    </section>
+    <section class="scene chapter" id="photos" aria-label="Photography">
+      <div class="spread">
+        <div class="copy">
+          <span class="kicker">Fujifilm X100VI</span>
+          <h2>Street <em>photography</em></h2>
+          <button class="prints" data-open="gallery" aria-label="View twelve street photographs">
+            <img src="assets/img/st-1951-400.webp" width="400" height="600" alt="A food stall at dusk" />
+            <img src="assets/img/st-7328-400.webp" width="400" height="600" alt="Man in yellow playing the piano" />
+            <img src="assets/img/st-6667-400.webp" width="400" height="600" alt="Afternoon light on an apartment block" />
+          </button>
+          <div class="actions"><button data-open="gallery">View 12 frames <span>+</span></button><a href="https://www.instagram.com/sanay.photography/">Instagram ↗</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="scene end" id="contact">
+    <div class="spread">
+      <div class="silhouette" aria-hidden="true"></div>
+      <div class="copy">
+        <h2>Say <em>hello.</em></h2>
+        <nav aria-label="Find me elsewhere"><a href="https://www.linkedin.com/in/sanay-shah/" rel="me">LinkedIn ↗</a>
+          <a href="https://www.instagram.com/_s4nay/" rel="me">Instagram ↗</a>
+          <a href="https://tally.so/r/GeeyVk">Get in touch ↗</a>
+          <a href="hi/">All my links →</a></nav>
+      </div>
+      <div class="foot__small">
+        <p>Most of this site is drafted with AI assistance, which I use as a dyslexia adjustment first provided through my Disabled Students' Allowance. Every fact on it comes from my own maintained record and has been checked by me.</p>
+        <p class="mono">Sanay · 2026 · <a href="hi/">sanay.space/hi</a></p>
+      </div>
+    </div>
+  </footer>
+  <nav hidden class="dock" aria-label="Scene controls">
+    <a href="#main" class="overview"><i></i> Canal</a>
+    <a href="#top" class="prev" aria-label="Previous scene">↑</a>
+    <a href="#main" class="next">Explore ↓</a>
+  </nav>
+  <dialog id="index" class="reader directory" aria-label="Index">
+    <div class="reader-bar"><strong>Index</strong><button type="button" class="close" aria-label="Close" autofocus>×</button></div>
+    <div class="pages">
+      <nav aria-label="Skip to a scene">
+        <a href="#top">The forest</a><a href="#main">The canal</a><a href="#story">My story</a>
+        <a href="#work">Work</a><a href="#flights">43 flights</a><a href="#photos">Photography</a><a href="#contact">Say hello</a>
+      </nav>
+      <nav aria-label="My links"><a href="https://www.linkedin.com/in/sanay-shah/" rel="me">LinkedIn ↗</a>
+          <a href="https://www.instagram.com/_s4nay/" rel="me">Instagram ↗</a>
+          <a href="https://tally.so/r/GeeyVk">Get in touch ↗</a>
+          <a href="hi/">All my links →</a></nav>
+    </div>
+  </dialog>
+    <dialog id="life" class="reader" aria-label="My story">
+      <div class="reader-bar"><strong>My story</strong><button class="close" type="button" aria-label="Close" autofocus>×</button></div>
+      <div class="pages">
+        <article>
+          <div class="beat__card">
+            <span class="label">South London</span>
+            <h3>Stage and river</h3>
+            <p>I went on stage in a dress and makeup as Lady Macbeth. I was in my school’s first student-led play and got scouted by an acting agency at 15. At the same time, I coxed an under-15 four that won a national B final.</p>
+          </div>
+          <div class="beat__media">
+            <figure class="print play">
+              <img src="assets/img/play-320.webp" srcset="assets/img/play-320.webp 320w, assets/img/play-440.webp 440w, assets/img/play-560.webp 560w" sizes="(min-width: 960px) 250px, 55vw" width="320" height="400" alt="Me on stage in a school play, mid-line, in a long coat against a dark set." loading="lazy" decoding="async" />
+              <figcaption>School theatre</figcaption>
+            </figure>
+            <figure class="print rowing">
+              <img src="assets/img/rowing-360.webp" srcset="assets/img/rowing-360.webp 360w, assets/img/rowing-640.webp 640w" sizes="(min-width: 960px) 250px, 55vw" width="360" height="180" alt="Me coxing a rowing four at the national finals." loading="lazy" decoding="async" />
+              <figcaption>The cox</figcaption>
+            </figure>
+          </div>
+        </article>
+        <article>
+          <div class="beat__card">
+            <span class="label">Singapore · Sep 2024 to May 2025</span>
+            <h3>A year at SUTD</h3>
+            <p>I spent a year on exchange at SUTD in Singapore. Between lectures and flights, I shot street photography on a Fujifilm.</p>
+            <p>I also mentored a student team for STEAMunity, who won Best Prototype and presented to the Deputy Prime Minister, and did research for ALITA, a legal innovation group in Asia-Pacific.</p>
+          </div>
+          <div class="beat__media">
+            <figure class="print print--wide">
+              <img src="assets/img/steamunity-400.webp" srcset="assets/img/steamunity-400.webp 400w, assets/img/steamunity-560.webp 560w, assets/img/steamunity-720.webp 720w" sizes="(min-width: 960px) 330px, 80vw" width="400" height="303" alt="Me with the STEAMunity student team and Deputy Prime Minister Heng Swee Keat, the students holding their award and their plant sensor project." loading="lazy" decoding="async" />
+              <figcaption>STEAMunity, Best Prototype</figcaption>
+            </figure>
+          </div>
+        </article>
+        <div class="strip__scroller" tabindex="0" role="group" aria-label="Photos of me travelling, 2025">
                 <figure class="print">
                   <img src="assets/img/bromo-420.webp" width="420" height="630" loading="lazy" alt="Me at sunrise in front of a volcano" />
                   <figcaption>Apr 2025</figcaption>
@@ -145,96 +216,58 @@
                   <figcaption>Jun 2025</figcaption>
                 </figure>
               </div>
-            </li>
-
-            <li class="beat">
-              <span class="beat__stop" aria-hidden="true">03</span>
-              <div class="beat__card">
-                <span class="label">Cardiff · Aug 2025 to Oct 2026</span>
-                <h3>Fifteen drafts into one</h3>
-                <p>Back in Cardiff for final year, I took on the AI programme part-time at Innovi Advisors, a UK accountancy practice. I sat with the partners to see where staff time went, turned 15 stalled draft agents into one the team uses every day, and ran the staff training too.</p>
-              </div>
-              <div class="beat__media">
-                <figure class="print print--wide">
-                  <img src="assets/img/innovi-400.webp" srcset="assets/img/innovi-400.webp 400w, assets/img/innovi-560.webp 560w, assets/img/innovi-720.webp 720w" sizes="(min-width: 960px) 330px, 80vw" width="400" height="277" alt="Me presenting the Innovi Automation Initiative on a screen in a meeting room." loading="lazy" decoding="async" />
-                  <figcaption>Innovi Automation Initiative</figcaption>
-                </figure>
-              </div>
-            </li>
-
-            <li class="beat">
-              <span class="beat__stop" aria-hidden="true">04</span>
-              <div class="beat__card">
-                <span class="label">Graduation · July 2026</span>
-                <h3>A First in Computer Science</h3>
-                <p>I graduated from Cardiff University. Alongside the degree, I ran events for the university’s AI safety society.</p>
-              </div>
-            </li>
-
-            <li class="beat">
-              <span class="beat__stop" aria-hidden="true">05</span>
-              <div class="beat__card">
-                <span class="label">First client · Aug 2026</span>
-                <h3>Three days on site</h3>
-                <p>My first client, through Innovi, was a national UK pharmacy group with about £500m turnover. I spent three days on site with Finance and HR, and three Copilot agents shipped. HR staff built two of them after an hour with me. Then I wrote the Executive Director a letter on what worked and who should own the next phase.</p>
-              </div>
-            </li>
-
-            <li class="beat">
-              <span class="beat__stop" aria-hidden="true">06</span>
-              <div class="beat__card">
-                <span class="label">London · Oct 2026 onwards</span>
-                <h3>Founding Vedas</h3>
-                <p>I set up Vedas in October. I spent three weeks in India that autumn building much of our first product, Workings. A firm uploads a client's files and gets back a draft pack for VAT, Making Tax Digital, Self Assessment or year-end accounts. Anything unclear arrives as a question for the accountant, who checks the pack and signs. Nothing is filed for them.</p>
-              </div>
-              <div class="beat__media">
-                <figure class="print print--logo">
-                  <img src="assets/img/workings-mark.svg" width="64" height="64" alt="The Workings by Vedas logo: a small bird with its wings held in a V, standing on a ledger's double rule." loading="lazy" decoding="async" />
-                </figure>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="section work" id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <div class="section__head">
-          <h2 class="section__title" id="work-title">Work</h2>
-        </div>
-        <div class="tickets">
-          <a class="ticket" href="https://vedas.cloud" target="_blank" rel="noopener">
-            <span class="label">Vedas · Founder</span>
-            <h3>Workings</h3><span aria-hidden="true">↗</span>
-          </a>
-          <a class="ticket" href="case-studies/fifteen-agents-one-front-desk.html">
-            <span class="label">Innovi Advisors · Automation Project Manager</span>
-            <h3>Fifteen agents, one front desk</h3><span aria-hidden="true">→</span>
-          </a>
-          <a class="ticket" href="case-studies/ten-things-pharmacy-group.html">
-            <span class="label">National UK pharmacy group · Client</span>
-            <h3>Ten things I learned on site</h3><span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section photos" id="photos" aria-labelledby="photos-title">
-      <div class="wrap">
-        <div class="album__intro">
-          <div class="section__head">
-            <p class="label">Fujifilm X100VI</p>
-            <h2 class="section__title" id="photos-title">Photography</h2>
-            <p class="section__lead">Twelve street photographs from 2025.</p>
+        <article>
+          <div class="beat__card">
+            <span class="label">Graduation · July 2026</span>
+            <h3>A First in Computer Science</h3>
+            <p>I graduated from Cardiff University. Alongside the degree, I ran events for the university’s AI safety society.</p>
           </div>
-          <figure class="print">
-            <img src="assets/img/mirror-420.webp" srcset="assets/img/mirror-420.webp 420w, assets/img/mirror-760.webp 760w" sizes="100vw" width="420" height="630" alt="Me taking a photo of myself in a round mirror on a train, the camera held up to my eye." loading="lazy" decoding="async" />
-            <figcaption>The camera, Mar 2026</figcaption>
-          </figure>
-        </div>
-
-        <div class="album" id="album">
+        </article>
+        <a href="map/" class="action">Full map →</a>
+      </div>
+    </dialog>
+    <dialog id="jobs" class="reader" aria-label="Experience">
+      <div class="reader-bar"><strong>Experience</strong><button class="close" type="button" aria-label="Close" autofocus>×</button></div>
+      <div class="pages">
+        <article>
+          <div class="beat__card">
+            <span class="label">London · Oct 2026 onwards</span>
+            <h3>Founding Vedas</h3>
+            <p>I set up Vedas in October. I spent three weeks in India that autumn building much of our first product, Workings. A firm uploads a client's files and gets back a draft pack for VAT, Making Tax Digital, Self Assessment or year-end accounts. Anything unclear arrives as a question for the accountant, who checks the pack and signs. Nothing is filed for them.</p>
+          </div>
+          <div class="beat__media">
+            <figure class="print print--logo">
+              <img src="assets/img/workings-mark.svg" width="64" height="64" alt="The Workings by Vedas logo: a small bird with its wings held in a V, standing on a ledger's double rule." loading="lazy" decoding="async" />
+            </figure>
+          </div>
+        </article>
+        <article>
+          <div class="beat__card">
+            <span class="label">First client · Aug 2026</span>
+            <h3>Three days on site</h3>
+            <p>My first client, through Innovi, was a national UK pharmacy group with about £500m turnover. I spent three days on site with Finance and HR, and <a href="case-studies/ten-things-pharmacy-group.html">three Copilot agents shipped</a>. HR staff built two of them after an hour with me. Then I wrote the Executive Director a letter on what worked and who should own the next phase.</p>
+          </div>
+        </article>
+        <article>
+          <div class="beat__card">
+            <span class="label">Cardiff · Aug 2025 to Oct 2026</span>
+            <h3>Fifteen drafts into one</h3>
+            <p>Back in Cardiff for final year, I took on the AI programme part-time at Innovi Advisors, a UK accountancy practice. I sat with the partners to see where staff time went, <a href="case-studies/fifteen-agents-one-front-desk.html">turned 15 stalled draft agents into one</a> the team uses every day, and ran the staff training too.</p>
+          </div>
+          <div class="beat__media">
+            <figure class="print print--wide">
+              <img src="assets/img/innovi-400.webp" srcset="assets/img/innovi-400.webp 400w, assets/img/innovi-560.webp 560w, assets/img/innovi-720.webp 720w" sizes="(min-width: 960px) 330px, 80vw" width="400" height="277" alt="Me presenting the Innovi Automation Initiative on a screen in a meeting room." loading="lazy" decoding="async" />
+              <figcaption>Innovi Automation Initiative</figcaption>
+            </figure>
+          </div>
+        </article>
+        <a class="action" href="map/">Earlier roles and awards →</a>
+      </div>
+    </dialog>
+    <dialog id="gallery" class="reader" aria-label="Street photography">
+      <div class="reader-bar"><strong>Street photography</strong><button class="close" type="button" aria-label="Close" autofocus>×</button></div>
+      <div class="pages">
+<div class="album" id="album">
           <figure class="print">
             <img src="assets/img/st-1951-400.webp" srcset="assets/img/st-1951-400.webp 400w, assets/img/st-1951-800.webp 800w" sizes="(min-width: 1200px) 370px, (min-width: 760px) 30vw, 46vw" width="400" height="600" alt="A street food stall at dusk, smoke rising from the grill under a canopy while a woman waits." loading="lazy" decoding="async" />
             <figcaption>Apr 2025</figcaption>
@@ -284,8 +317,10 @@
             <figcaption>Jun 2025</figcaption>
           </figure>
         </div>
-        <button class="more-link expand" type="button" hidden aria-expanded="false" aria-controls="album">Show 6 more photos +</button>
-        <dialog class="viewer" aria-label="Photo viewer">
+        <a class="action" href="https://www.instagram.com/sanay.photography/">@sanay.photography ↗</a>
+      </div>
+    </dialog>
+  <dialog class="viewer" aria-label="Photo viewer">
           <button type="button" class="close" aria-label="Close photo" autofocus>×</button>
           <img alt="" />
           <div>
@@ -294,64 +329,5 @@
             <button type="button" class="next" aria-label="Next photo">→</button>
           </div>
         </dialog>
-      </div>
-    </section>
-
-    <section class="section writing" id="case-studies" aria-labelledby="writing-title">
-      <div class="wrap">
-        <div class="section__head">
-          <h2 class="section__title" id="writing-title">Writing</h2>
-          <p class="section__lead">What held up, what I turned off and what I’d do differently.</p>
-        </div>
-        <!-- case-studies:list -->
-        <ul class="entries">
-          <li>
-            <a class="entry rise" href="case-studies/why-we-stopped-at-80.html">
-              <span class="entry__kind">Essay · August 2026 · start here</span>
-              <span class="entry__title">Why we stopped at 80%</span>
-              <span class="entry__meta">6 min read</span>
-            </a>
-          </li>
-          <li>
-            <a class="entry rise" href="case-studies/a-practice-team-in-software.html">
-              <span class="entry__kind">Working paper · August 2026</span>
-              <span class="entry__title">A practice team in software</span>
-              <span class="entry__meta">5 min read</span>
-            </a>
-          </li>
-          <li>
-            <a class="entry rise" href="case-studies/beau.html">
-              <span class="entry__kind">Case study · August 2026</span>
-              <span class="entry__title">Beau: I built a matching app that watches how you react, then I turned it off</span>
-              <span class="entry__meta">4 min read</span>
-            </a>
-          </li>
-        </ul>
-        <!-- /case-studies:list -->
-        <a class="more-link" href="case-studies/">All writing <span aria-hidden="true">&rarr;</span></a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="section foot" id="contact">
-    <div class="wrap">
-      <div class="farewell">
-        <img src="assets/img/portrait-240.webp" width="96" height="96" loading="lazy" alt="Sanay" />
-        <h2>Say hello</h2>
-        <a class="hello" href="https://tally.so/r/GeeyVk" target="_blank" rel="noopener">Get in touch ↗</a>
-      </div>
-      <nav aria-label="Find me elsewhere">
-        <a href="https://www.linkedin.com/in/sanay-shah/" rel="me">LinkedIn</a>
-        <a href="https://www.instagram.com/_s4nay/" rel="me">Instagram</a>
-        <a href="https://www.instagram.com/sanay.photography/" rel="me">@sanay.photography</a>
-        <a href="https://beliapp.co/app/Sanyo14">Beli</a>
-        <a href="#top">Back to top ↑</a>
-      </nav>
-      <div class="foot__small">
-        <p>Most of this site is drafted with AI assistance, which I use as a dyslexia adjustment first provided through my Disabled Students' Allowance. Every fact on it comes from my own maintained record and has been checked by me.</p>
-        <p class="mono">Sanay · 2026 · <a href="hi/">sanay.space/hi</a></p>
-      </div>
-    </div>
-  </footer>
 </body>
 </html>

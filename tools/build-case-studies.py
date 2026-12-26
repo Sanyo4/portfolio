@@ -6,7 +6,7 @@ Run from anywhere:  python tools/build-case-studies.py
 Writes:
   case-studies/<slug>.html   one page per source file, in file order
   case-studies/index.html    the hub page
-  index.html                 the list between the case-studies:list markers
+  map/index.html             the full map
 
 The vault (Projects/Substack) is the source of truth for the text. Copy a
 post here when it changes, then rerun this script. The script only restyles:
@@ -24,7 +24,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "case-studies" / "src"
 OUT = ROOT / "case-studies"
-INDEX = ROOT / "index.html"
 SITE = "https://sanay.space"
 
 DISCLOSURE = (
@@ -447,23 +446,6 @@ def map_page():
 """
 
 
-def update_index(posts):
-    text = INDEX.read_text(encoding="utf-8")
-    start = "<!-- case-studies:list -->"
-    end = "<!-- /case-studies:list -->"
-    if start not in text or end not in text:
-        print("index.html: markers not found, skipped")
-        return
-    before, rest = text.split(start, 1)
-    _, after = rest.split(end, 1)
-    # Keep the full archive on the hub and a short selection on the cover.
-    featured = {"why-we-stopped-at-80", "a-practice-team-in-software", "beau"}
-    rows = "\n".join(entry(p, f"case-studies/{p['slug']}.html", False)
-                     for p in posts if p["slug"] in featured)
-    block = f'{start}\n        <ul class="entries">\n{rows}\n        </ul>\n        {end}'
-    INDEX.write_text(before + block + after, encoding="utf-8")
-
-
 def main():
     posts = [parse(p) for p in sorted(SRC.glob("*.md"))]
     for i, p in enumerate(posts, 1):
@@ -471,8 +453,6 @@ def main():
         print(f"{i:02d} {p['slug']}.html  ({p['minutes']} min)")
     (OUT / "index.html").write_text(hub_page(posts), encoding="utf-8")
     print("case-studies/index.html")
-    update_index(posts)
-    print("index.html list updated")
     import sys
     sys.path.insert(0, str(ROOT / "tools"))
     (ROOT / "map").mkdir(exist_ok=True)

@@ -1,6 +1,6 @@
 # sanay.space
 
-A personal site about photography, travel and building Vedas. Scrolling moves the view from the photographer to the canal tram, then the illustration fades into My story. Reduced motion, short screens and browsers without JavaScript get a static cover.
+A personal site about photography, travel and building Vedas. Scroll through the forest into the canal, or choose a destination in the index. Reduced motion and browsers without JavaScript use static scenes.
 
 Static HTML, CSS and vanilla JavaScript. No framework, build step or tracking. Pushing to `main` updates GitHub Pages and Vercel (sanay.space).
 
@@ -14,15 +14,15 @@ or `python3 -m http.server 5173`. To view it on a phone on the same wifi, use th
 
 ## Pages
 
-- `index.html`: illustrated cover, six stops ending at Vedas, work, photography with a keyboard accessible viewer, selected writing and contact links.
+- The homepage in `index.html` has a forest entrance, a canal index, four chapters and a balcony farewell. The story, work history and gallery open in native dialogs.
 - `map/index.html`: the full map. Every role, win, course and build, linked from the story and work sections. Generated from `tools/map_data.py`.
-- `flights/index.html`: the flight log, linked from "43 flights in 45 weeks" in the hero. A seatback in-flight map driven by a reel of boarding stubs, one per flight. Generated, see below.
-- `hi/index.html`: the meetup card at `sanay.space/hi`. Keep this path for QR codes. “My links” on the homepage opens the same card. “Get in touch” opens Tally directly. One screen on a phone, no scrolling.
+- `flights/index.html`: the flight log, linked from the travel chapter. A seatback in-flight map driven by a reel of boarding stubs, one per flight. Generated, see below.
+- `hi/index.html`: the meetup card at `sanay.space/hi`. Keep this path for QR codes. “All my links” on the homepage opens the same card. “Get in touch” opens Tally directly. One screen on a phone, no scrolling.
 - `case-studies/`: one page per piece plus the hub. Generated, see below. Keep every file name: CVs and LinkedIn link to them.
 
 ## Case studies
 
-`python3 tools/build-case-studies.py` builds every page in `case-studies/` from `case-studies/src/*.md`, builds `map/index.html` from `tools/map_data.py`, and refreshes the three featured stories on the main page between the `case-studies:list` markers. Change the `featured` set in `update_index` to change those picks. The vault (`Projects/Substack`) stays the source of truth for the words; the script only restyles them. Beau and Gonzo sit under "Things I made" (the `MADE` set in the script), with Natter linked out to its own page.
+`python3 tools/build-case-studies.py` builds every page in `case-studies/` from `case-studies/src/*.md` and builds `map/index.html` from `tools/map_data.py`. The vault (`Projects/Substack`) remains the source of truth for the writing.
 
 ## Flights
 
@@ -33,15 +33,15 @@ With Python 3.10 or later, `python3 tools/build-flights.py` builds `flights/inde
 ## Assets
 
 - `assets/css/site.css` defines shared styles. Fraunces, Geist and IBM Plex Mono are self hosted.
-- `assets/css/home.css` and `assets/js/home.js` control the cover, mobile navigation and photo viewer. The illustration is `assets/img/canal.webp`. The cover uses native scrolling and needs no video player.
-- `assets/css/home-motion.css` ties the story line, prints, mirror zoom and headings to their position on screen. Scrolling back reverses them. Browsers without CSS scroll timelines and visitors who prefer reduced motion see the settled layout.
+- `assets/js/home.js` projects the forest, foreground figure, shadow transition and canal on a viewport canvas. The four destinations are framed separately for phones and wide screens. `assets/css/home.css` sets the layout, static fallback and closing dissolve.
+- The opening uses `forest.jpg`, `clearing.webp` and `bank.webp`. The figure outline uses the 1536 × 1024 coordinate system of the clearing. A radial fade reveals `canal.webp`. The closing uses `balcony-pixel.webp` and `balcony.jpg`.
 - `assets/css/case-study.css`, `assets/css/flights.css` and `assets/css/hi.css` style the interior pages. `assets/js/site.js` handles scroll reveals and reading progress there.
-- `assets/img/`: The photographs are WebP exports, cropped and resized only. `tools/make-images.sh` rebuilds them from `Pictures/` in this repo and `~/Pictures/portfolio` (set `PHOTOS=` to point elsewhere). Captions are the month each frame was shot, from the camera's EXIF.
+- `assets/img/`: The gallery photographs are WebP exports, cropped and resized only. `tools/make-images.sh` rebuilds them from `Pictures/` in this repo and `~/Pictures/portfolio` (set `PHOTOS=` to point elsewhere). Captions are the month each frame was shot, from the camera's EXIF.
 - `assets/img/og.jpg`: the link preview. Its source is `tools/og.html`; render that at 1200x630 to update it.
 
 ## Adding things
 
 - A photo: export it with a line in `tools/make-images.sh`, then copy a `<figure class="print">` block in the Photography section and update the frame count. The viewer reads the date from the caption.
 - A role, win or course: add it to `tools/map_data.py` and rerun the build.
-- A story stop: copy an `<li class="beat">` in the route.
+- To add a story or work entry, copy an article in the corresponding dialog.
 - The site shows the first name only ("Sanay"), including page titles and the case-study bylines in `tools/build-case-studies.py`. Keep it that way.
