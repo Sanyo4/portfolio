@@ -59,6 +59,16 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: .3em;
 .moving .start { min-height: 245svh; }
 .spread::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .start .spread::before { background: linear-gradient(90deg,#011811cf, #04191185 31%,transparent 57%), linear-gradient(0deg,#04171063,transparent 35%); }
+.photo-location {
+  position: absolute; right: 4vw; bottom: max(var(--safe), 100% - 96svh);
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px;
+  background: #051b17c9; border: 1px solid #faf7e94d; border-radius: 6px;
+  font: 500 .75rem/1.4 var(--mono); letter-spacing: .025em;
+}
+.photo-location::before {
+  content: ""; width: 11px; height: 13px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 13'%3E%3Cpath fill='%23dcfc89' fill-rule='evenodd' d='M3 0h5v1h2v2h1v4h-1v2H8v2H7v1H6v1H5v-1H4v-1H3V9H1V7H0V3h1V1h2zM4 3v3h3V3z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .title { transform: translateY(calc((var(--show) - 1) * 52px)); }
 h1, h2, h3 { font-family: var(--serif); font-weight: 370; letter-spacing: -.065em; }
 h1 { font-size: clamp(5rem, min(10.5vw, 18svh), 13rem); line-height: .94; }
@@ -152,7 +162,7 @@ h2 em { color: #426a4a; }
 /* Let the last frame finish even with a collapsed browser toolbar. */
 .moving .end { min-height: 100lvh; }
 .moving .end .spread { box-shadow: 0 calc(100lvh - 100svh) #080c0c; }
-.moving .end :is(.copy,.foot__small) { opacity: var(--photo); transform: translateY(calc(16px * (1 - var(--photo)))); }
+.moving .end :is(.copy,.foot__small,.photo-location) { opacity: var(--photo); transform: translateY(calc(16px * (1 - var(--photo)))); }
 .end .spread::before { background: linear-gradient(90deg,#080c0c 45%,transparent 70%),linear-gradient(0deg,#080c0cc9,transparent 40%); }
 .end em { color: #edffb7; }
 .end nav, .directory nav + nav { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 28px; font-size: 1.08rem; }
@@ -226,6 +236,10 @@ dialog::backdrop { background: #001411a6; backdrop-filter: blur(7px); }
 }
 @media (max-width: 720px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
   .spread { padding-block: 84px calc(4svh + var(--safe)); }
+  .photo-location {
+    top: calc(max(10px, env(safe-area-inset-top)) + 44px + 3svh); bottom: auto;
+    padding: 5px 9px; font-size: .6875rem;
+  }
   .start .spread { align-items: flex-end; padding-bottom: max(7svh, 35px); }
   .start .spread::before { background: linear-gradient(0deg,#031711f7, #021911ad 28%,transparent 62%); }
   .title p { max-width: 16em; margin: 1.05em 0; font-size: clamp(1.05rem,4.6vw,1.45rem); }
