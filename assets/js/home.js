@@ -7,6 +7,7 @@ const ctx = canvas.getContext("2d", { alpha: false });
 const glow = world.querySelector(".glow");
 const scenes = Array.from(document.querySelectorAll(".scene"));
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const finePointer = matchMedia("(pointer: fine)");
 const narrow = matchMedia("(max-width: 720px) and (orientation: portrait), (max-aspect-ratio: 4/5)");
 const clamp = (v, low = 0, high = 1) => Math.max(low, Math.min(high, v));
 const mix = (a, b, t) => a + (b - a) * t;
@@ -15,7 +16,8 @@ function ease(a, b, value) {
   return t * t * (3 - 2 * t);
 }
 
-let w, h, stops, frames, portrait, pending, moving, flight;
+let w, h, stops, heights, frames, portrait, moving, flight;
+let pending, guided, previousTime, scrollPosition = 0;
 const mast = document.querySelector(".mast");
 const city = document.querySelector(".city");
 const balcony = document.querySelector(".silhouette");
@@ -81,21 +83,25 @@ function layout() {
   root.classList.toggle("moving", moving);
   if (moving && !art.canal) loadArt();
   if (!moving) flight = null;
-  samples.clear();
-  stops = scenes.map(scene => scene.offsetTop);
+  heights = scenes.map(scene => scene.firstElementChild.offsetHeight);
+  h = moving ? world.clientHeight : window.innerHeight;
   if (moving) {
+    scenes.forEach((scene, i) => scene.style.setProperty("--height", heights[i] + "px"));
     w = world.clientWidth;
-    h = world.clientHeight;
     const ratio = Math.min(1.6, devicePixelRatio, Math.sqrt(4000000 / (w * h)));
-    canvas.width = Math.round(w * ratio);
-    canvas.height = Math.round(h * ratio);
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const pixels = Math.round(w * ratio), rows = Math.round(h * ratio);
+    if (canvas.width !== pixels || canvas.height !== rows) {
+      canvas.width = pixels;
+      canvas.height = rows;
+      samples.clear();
+    }
+    ctx.setTransform(pixels / w, 0, 0, rows / h, 0, 0);
     ctx.fillStyle = "#000";
     // Align the photographer's head with the balcony silhouette and keep
     // the same projection when drawing the city through the morning mist.
     const width = narrow.matches ? w : w * .55;
     const height = width * 2000 / 1334;
-    const top = narrow.matches ? 0 : (balcony.parentElement.clientHeight - height) * .4;
+    const top = narrow.matches ? 0 : (heights.at(-1) - height) * .4;
     portrait = {left: w - width, top, width, height};
     // At the end of the camera move, the canal foreground fills exactly
     // the rectangle of the balcony photo, in both orientation layouts.
@@ -116,7 +122,8 @@ function layout() {
       frame(1.57, .806, .72, .76, .55), farewell
     ];
   }
-  draw();
+  stops = scenes.map(scene => scene.offsetTop);
+  jumpToScroll();
 }
 
 // Subdivide a fixed grid so the edges of each coarse pixel stay in place
@@ -284,7 +291,8 @@ function paint(position) {
     (position <= .2 || ready(art.bank)) &&
     (position <= .59 || canalReady);
   canvas.hidden = !loaded;
-  glow.style.opacity = ease(.14, .3, position) - .85 * ease(.48, .58, position);
+  glow.hidden = position <= .14 || position >= .58;
+  if (!glow.hidden) glow.style.opacity = ease(.14, .3, position) * (1 - ease(.48, .58, position));
   if (!loaded) return;
   if (position < .59) return forest(position);
   if (position < 1) return exitCave(position);
@@ -349,6 +357,11 @@ function fogTexture() {
   return field;
 }
 let ripples;
+if ("requestIdleCallback" in window) {
+  requestIdleCallback(() => {
+    if (moving) ripples ??= fogTexture();
+  });
+}
 function drawFog(progress) {
   ripples ??= fogTexture();
   const t = clamp((progress - .14) / .42);
@@ -398,9 +411,7 @@ function balconyScene(scene, progress) {
     [0, 0, balcony.width, balcony.height], portrait.width, 1 - photo);
 }
 
-function draw() {
-  pending = false;
-  const scroll = Math.max(0, window.scrollY);
+function draw(scroll) {
   const last = stops.length - 1;
   let from = 0;
   while (from < last && stops[from + 1] <= scroll) from++;
@@ -414,9 +425,10 @@ function draw() {
   scenes.forEach((scene, i) => {
     // Preserve the extra height needed for zoomed text and short screens.
     const d = scroll - stops[i];
-    const excess = Math.max(0, scene.firstElementChild.offsetHeight - innerHeight);
-    const offset = d < 0 ? d : Math.max(0, d - excess);
-    const distance = Math.abs(offset) / innerHeight;
+    const excess = Math.max(0, heights[i] - h);
+    const reading = clamp(d, 0, excess);
+    const offset = d - reading;
+    const distance = Math.abs(offset) / h;
     let show = 1 - ease(.18, .48, distance);
     if (i === 0) show = 1 - ease(0, .105, position);
     if (i === 1) {
@@ -436,33 +448,60 @@ function draw() {
     if (!moving) show = 1;
     scene.classList.toggle("active", show > .36 && (i !== last || !moving || position > last - .28));
     scene.style.setProperty("--show", show);
-    const pinned = i === last || i === 1 || (i === last - 1 && offset > 0);
-    scene.style.setProperty("--shift", (pinned ? offset : i ? offset * .76 : 0) + "px");
+    if (moving && show > 0) {
+      const pinned = i < 2 || i === last || (i === last - 1 && offset > 0);
+      const drift = pinned ? 0 : offset * .24;
+      scene.style.setProperty("--shift", (-reading - drift) + "px");
+    }
   });
 }
-function schedule() {
-  if (!pending) {
-    pending = true;
-    requestAnimationFrame(draw);
+
+// Ease wheel steps on a shared clock for the camera and overlays.
+// Touch already has momentum, so follow it directly without added lag.
+function tick(now) {
+  pending = null;
+  const target = Math.max(0, window.scrollY);
+  const delta = target - scrollPosition;
+  const elapsed = previousTime == null ? 16 : Math.min(32, now - previousTime);
+  if (moving && finePointer.matches && Math.abs(delta) > .35) {
+    scrollPosition += delta * (1 - Math.exp(-elapsed / 55));
+    previousTime = now;
+    schedule();
+  } else {
+    scrollPosition = target;
+    previousTime = null;
   }
+  draw(scrollPosition);
+}
+function schedule() {
+  if (pending == null && guided == null) pending = requestAnimationFrame(tick);
+}
+// Direct links, restored pages and already-eased guided moves land exactly.
+function jumpToScroll() {
+  cancelAnimationFrame(pending);
+  pending = previousTime = null;
+  scrollPosition = Math.max(0, window.scrollY);
+  draw(scrollPosition);
 }
 root.classList.replace("no-js", "js");
 window.addEventListener("scroll", schedule, {passive: true});
-window.addEventListener("resize", layout);
+window.addEventListener("pageshow", jumpToScroll);
+window.addEventListener("hashchange", jumpToScroll);
 motion.addEventListener("change", layout);
+// A collapsing phone toolbar changes innerHeight, but the large viewport
+// canvas and small viewport spreads keep their geometry through the gesture.
 const resize = new ResizeObserver(layout);
-scenes.forEach(scene => resize.observe(scene));
+resize.observe(world);
+scenes.forEach(scene => resize.observe(scene.firstElementChild));
 layout();
 
 // Clicks can guide the camera. All wheel, touch and keyboard scrolling
 // stays native and can interrupt a guided move at any time.
-let guided;
 function cancelGuide() {
+  if (guided == null) return;
   cancelAnimationFrame(guided);
-  if (flight) {
-    flight = null;
-    schedule();
-  }
+  guided = flight = null;
+  schedule();
 }
 for (const event of ["wheel", "touchstart", "pointerdown", "keydown", "popstate"]) {
   window.addEventListener(event, cancelGuide, {passive: true});
@@ -483,10 +522,11 @@ function visit(target, duration, direct) {
     if (flight) {
       flight.t = ease(0, 1, time);
       if (time === 1) flight = null;
-      draw();
     } else window.scrollTo(0, mix(start, destination, time));
+    jumpToScroll();
     if (time < 1) guided = requestAnimationFrame(step);
     else {
+      guided = null;
       target.tabIndex = -1;
       target.focus({preventScroll: true});
     }
@@ -508,6 +548,7 @@ document.addEventListener("focusin", e => {
   const scene = e.target.closest(".scene");
   if (moving && scene && e.target !== scene && !scene.classList.contains("active")) {
     window.scrollTo(0, scene.offsetTop);
+    jumpToScroll();
   }
 });
 document.querySelectorAll("[data-open]").forEach(button => {

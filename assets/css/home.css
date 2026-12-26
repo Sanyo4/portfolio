@@ -36,7 +36,7 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: .3em;
 .menu i { width: 23px; height: 9px; border-block: 2px solid; filter: drop-shadow(0 1px 2px #112416); }
 
 /* Each spread occupies its own scroll range, even when the canvas is unavailable. */
-.world { position: fixed; inset: 0; overflow: hidden; display: none; }
+.world { position: fixed; inset: 0; height: 100lvh; overflow: hidden; display: none; }
 .moving .world { display: block; }
 .world > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .glow { overflow: hidden; }
@@ -47,12 +47,16 @@ a:hover, button:hover { text-decoration: underline; text-underline-offset: .3em;
   position: relative; min-height: 100vh; min-height: 100svh;
   padding: 106px var(--edge) 96px; display: flex; align-items: center; isolation: isolate;
 }
-.moving .spread { opacity: var(--show); transform: translateY(var(--shift, 0px)); }
-.moving .scene { pointer-events: none; }
+/* Sections reserve the real scroll distance. Their contents and the canvas
+   share the viewport so native scrolling cannot move one ahead of the other. */
+.moving .scene { height: var(--height, 100svh); box-sizing: content-box; pointer-events: none; }
+.moving .spread {
+  position: fixed; inset: 0 0 auto;
+  opacity: var(--show); transform: translate3d(0, var(--shift, 0px), 0);
+}
 .moving .scene.active .spread { pointer-events: auto; }
 .moving #photos { padding-bottom: 110svh; }
 .moving .start { min-height: 245svh; }
-.moving .start .spread { position: sticky; top: 0; }
 .spread::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .start .spread::before { background: linear-gradient(90deg,#011811cf, #04191185 31%,transparent 57%), linear-gradient(0deg,#04171063,transparent 35%); }
 .title { transform: translateY(calc((var(--show) - 1) * 52px)); }
@@ -98,13 +102,10 @@ h1 em { display: block; color: #f1ffbe; }
 .chapter { color: var(--ink); --angle: 90deg; }
 .reverse { --angle: 270deg; }
 .reverse .spread { justify-content: flex-end; }
+.moving .chapter .spread::before { inset-block: -7svh; }
 .chapter .spread::before {
+  mask-image: linear-gradient(transparent, black 16svh, black calc(100% - 16svh), transparent);
   background: linear-gradient(var(--angle),var(--paper) 5%,#faf7e9fa 26%,#faf7e9e8 40%,#faf7e988 50%,transparent 69%);
-}
-.chapter .spread::after {
-  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  mask-image: linear-gradient(var(--angle),black 38%,transparent 62%);
 }
 .copy { width: min(38vw, 660px); }
 h2 { font-size: clamp(3.4rem, min(6.45vw,11svh), 7.9rem); line-height: .99; }
@@ -148,6 +149,9 @@ h2 em { color: #426a4a; }
   position: absolute; z-index: -2; width: 55%; aspect-ratio: 1334 / 2000;
   right: 0; top: 40%; transform: translateY(-40%);
 }
+/* Let the last frame finish even with a collapsed browser toolbar. */
+.moving .end { min-height: 100lvh; }
+.moving .end .spread { box-shadow: 0 calc(100lvh - 100svh) #080c0c; }
 .moving .end :is(.copy,.foot__small) { opacity: var(--photo); transform: translateY(calc(16px * (1 - var(--photo)))); }
 .end .spread::before { background: linear-gradient(90deg,#080c0c 45%,transparent 70%),linear-gradient(0deg,#080c0cc9,transparent 40%); }
 .end em { color: #edffb7; }
@@ -238,8 +242,11 @@ dialog::backdrop { background: #001411a6; backdrop-filter: blur(7px); }
   .places a::before { content: ""; position: absolute; right: -16px; top: 50%; width: 3px; height: 3px; background: var(--spark); transform: rotate(45deg); box-shadow: 0 0 8px #eaff89; }
   #flights { overflow-x: clip; }
   .chapter .spread { align-items: flex-end; justify-content: flex-start; padding-top: 30svh; }
-  .chapter .spread::before { background: linear-gradient(0deg,var(--paper) 18%, #faf7e9fc 44%,#faf7e9dd 58%,transparent 78%); }
-  .chapter .spread::after { mask-image: linear-gradient(0deg,#000 55%, transparent 76%); }
+  .moving .chapter .spread::before { inset-block: 0 -7svh; }
+  .chapter .spread::before {
+    background: linear-gradient(0deg,var(--paper) 20%, #faf7e9fc 48%,#faf7e9dd 61%,transparent 80%);
+    mask-image: linear-gradient(to top, transparent, black 13svh);
+  }
   .copy { width: 100%; }
   h2 { font-size: clamp(2.7rem, min(13.5vw,7.5svh),5rem); }
   .chapter p { margin: 1em 0; max-width: 26em; font-size: clamp(1rem,4.3vw,1.3rem); }
